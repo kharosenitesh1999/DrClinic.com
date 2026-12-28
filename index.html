@@ -1,0 +1,2879 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A.K. Sadguru Polyclinic &amp; Surya Pathlab — Multi-Role Portal</title>
+  <meta name="description" content="A.K. Sadguru Polyclinic &amp; Surya Pathlab — Book services, Patient Portal, Doctor Dashboard, and Admin Panel. Call 8087732765.">
+  <meta name="theme-color" content="#1d1f78">
+  <style>
+    :root {
+      --brand: #1d1f78;
+      --brand-dark: #131554;
+      --brand-soft: #eef0ff;
+      --accent: #0f766e;
+      --accent-soft: #e6f6f4;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --info: #1d4ed8;
+      --info-soft: #dbeafe;
+      --surface: #f4f6fb;
+      --card: #ffffff;
+      --card-alt: #f8f9fd;
+      --text: #16192c;
+      --muted: #555c78;
+      --border: #d8ddec;
+      --radius: 12px;
+      --shadow: 0 6px 22px rgba(29, 31, 120, 0.07);
+    }
+
+    html[data-theme="dark"] {
+      --brand: #4f52d6;
+      --brand-dark: #11133d;
+      --brand-soft: #1f224d;
+      --accent: #14b8a6;
+      --accent-soft: #0f2f2c;
+      --warn: #f59e0b;
+      --warn-soft: #3b2a0a;
+      --danger: #f87171;
+      --danger-soft: #3d1818;
+      --info: #60a5fa;
+      --info-soft: #17284a;
+      --surface: #0b0d1f;
+      --card: #131630;
+      --card-alt: #191d3d;
+      --text: #eef0fa;
+      --muted: #a3abc9;
+      --border: #2a2f59;
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+    body {
+      font-family: "Mukta", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Devanagari", sans-serif;
+      background: var(--surface);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+    a { color: inherit; }
+    :is(button, input, select, textarea, a):focus-visible {
+      outline: 3px solid #818cf8;
+      outline-offset: 2px;
+    }
+    [hidden] { display: none !important; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Sticky Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #1d1f78 0%, #131554 100%);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      color: #fff;
+    }
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      flex: none;
+    }
+    .brand-title { margin: 0; font-size: 1.08rem; font-weight: 700; line-height: 1.2; }
+    .brand-sub { margin: 0; font-size: 0.82rem; opacity: 0.88; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .nav-btn.primary {
+      background: #f5d32f;
+      color: #131554;
+      border-color: #f5d32f;
+      font-weight: 700;
+    }
+    .nav-btn.primary:hover { background: #fde047; }
+    .nav-btn.danger-outline {
+      border-color: rgba(254, 202, 202, 0.65);
+      color: #fecaca;
+    }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+      flex: 0 0 auto;
+    }
+    .lang-btn {
+      background: transparent;
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .lang-btn[aria-pressed="true"] {
+      background: #fff;
+      color: #131554;
+    }
+    .role-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Header Login Dropdown */
+    .login-menu-wrap {
+      position: relative;
+      display: inline-flex;
+      flex: 0 0 auto;
+    }
+    .login-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 195px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 14px 36px rgba(11, 13, 31, 0.22);
+      padding: 6px;
+      z-index: 50;
+      display: grid;
+      gap: 4px;
+    }
+    .login-drop-item {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.15s ease;
+    }
+    .login-drop-item:hover {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+    html[data-theme="dark"] .login-drop-item:hover {
+      color: #c7d2fe;
+    }
+    .demo-fill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .link-btn {
+      background: none;
+      border: 0;
+      color: var(--brand);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
+    }
+    html[data-theme="dark"] .link-btn { color: #a5b4fc; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1d1f78 0%, #131554 100%);
+      color: #fff;
+      padding: 20px 0 42px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #f5d32f;
+      margin-bottom: 4px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.55rem, 3.6vw, 2.2rem);
+      line-height: 1.2;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 0.98rem;
+      opacity: 0.9;
+      max-width: 780px;
+    }
+    .hero-quick {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 20px 0 56px;
+    }
+    .pull-up { margin-top: -28px; }
+
+    /* Tabs */
+    .tabs {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 5px;
+      box-shadow: var(--shadow);
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: all 0.15s ease;
+    }
+    .tab-btn[aria-selected="true"],
+    .tab-btn.active {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    /* Layouts */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.9fr);
+      gap: 20px;
+      margin-top: 18px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .layout-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .booking-sticky { position: sticky; top: 82px; }
+    @media (max-width: 920px) { .booking-sticky { position: static; } }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .card-header h2, .card-header h3 {
+      margin: 0;
+      color: var(--brand);
+      font-size: 1.2rem;
+    }
+    html[data-theme="dark"] .card-header h2,
+    html[data-theme="dark"] .card-header h3 {
+      color: #a5b4fc;
+    }
+    .count-note { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    /* Search & Inputs */
+    .search-input {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card-alt);
+      margin-bottom: 14px;
+    }
+    .form-group { margin-bottom: 12px; }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="number"],
+    input[type="search"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--card);
+      color: var(--text);
+    }
+
+    /* Service Cards */
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 640px) { .item-grid { grid-template-columns: 1fr; } }
+
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .item-card:hover { border-color: var(--brand); background: var(--card-alt); }
+    .item-card.selected {
+      border: 2px solid var(--brand);
+      background: var(--brand-soft);
+    }
+    .item-card h3 { margin: 0 0 2px; font-size: 1rem; line-height: 1.3; }
+    .item-mr { margin: 0; font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+    .item-desc { margin: 5px 0 0; font-size: 0.85rem; opacity: 0.9; }
+    .item-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    /* Pills & Status Badges */
+    .pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill-blue { background: var(--brand-soft); color: var(--brand); }
+    html[data-theme="dark"] .pill-blue { color: #c7d2fe; }
+    .pill-teal { background: var(--accent-soft); color: var(--accent); }
+    .status-pending { background: var(--warn-soft); color: var(--warn); }
+    .status-confirmed { background: var(--info-soft); color: var(--info); }
+    .status-in-consultation { background: var(--brand-soft); color: var(--brand); }
+    html[data-theme="dark"] .status-in-consultation { color: #c7d2fe; }
+    .status-completed { background: var(--accent-soft); color: var(--accent); }
+    .status-cancelled { background: var(--danger-soft); color: var(--danger); }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-sm { padding: 5px 10px; font-size: 0.82rem; border-radius: 7px; }
+    .btn-block { width: 100%; }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-whatsapp { background: #15803d; color: #fff; }
+    .btn-secondary {
+      background: var(--card-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: transparent;
+    }
+
+    /* Slots Grid */
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 440px) { .slots-grid { grid-template-columns: repeat(2, 1fr); } }
+    .slot-btn {
+      padding: 8px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .slot-btn:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-soft); }
+    .slot-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .slot-btn:disabled {
+      background: var(--card-alt);
+      color: var(--muted);
+      opacity: 0.55;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .hint-box {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+    }
+    .hint-box.warn {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+    .form-msg { margin-top: 8px; font-size: 0.88rem; font-weight: 600; min-height: 1.2em; }
+    .form-msg.error { color: var(--danger); }
+    .form-msg.ok { color: var(--accent); }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 440px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: 11px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-card.warn { border-left-color: var(--warn); }
+    .kpi-card.ok { border-left-color: var(--accent); }
+    .kpi-card.info { border-left-color: var(--info); }
+    .kpi-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-val { font-size: 1.85rem; font-weight: 800; line-height: 1.15; margin-top: 4px; }
+
+    /* Tabular UI */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.9rem;
+    }
+    thead { background: var(--card-alt); }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+    tbody tr:hover { background: var(--card-alt); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .toolbar > input, .toolbar > select { width: auto; flex: 1 1 180px; }
+
+    /* Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 13, 31, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .modal-head h3 { margin: 0; font-size: 1.25rem; }
+    .demo-box {
+      background: var(--card-alt);
+      border: 1px dashed var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+      color: var(--muted);
+    }
+    .demo-box strong { color: var(--text); }
+    .slip {
+      background: var(--card-alt);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+    .slip-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .slip-row:last-child { border-bottom: none; }
+    .slip-label { color: var(--muted); }
+    .slip-val { font-weight: 700; text-align: right; }
+    .modal-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 440px) { .modal-actions { grid-template-columns: 1fr; } }
+
+    /* Role Dashboards */
+    .dash-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .dash-head h1 { margin: 0; font-size: 1.6rem; }
+    .dash-head p { margin: 2px 0 0; color: var(--muted); font-size: 0.94rem; }
+
+    .note-preview {
+      background: var(--card-alt);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+
+    .slot-toggle-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .slot-toggle {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .slot-toggle.off {
+      background: var(--danger-soft);
+      color: var(--danger);
+      text-decoration: line-through;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #131554;
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--card);
+      padding: 16px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: auto;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media print {
+      .navbar, .hero, main, footer, .modal-actions, #close-slip-btn, .toast { display: none !important; }
+      #slip-modal.open { position: static; background: none; display: block !important; padding: 0; }
+      #slip-modal .modal { box-shadow: none; max-width: 100%; border: 1px solid #999; }
+    }
+
+    /* Mobile-First Alignment Fixes (320px - 768px) */
+    @media (max-width: 768px) {
+      .container { padding: 0 12px; }
+      .nav-inner { padding: 10px 0; gap: 8px; }
+      .brand-mark { flex: 1 1 auto; min-width: 0; }
+      .logo-badge { width: 36px; height: 36px; font-size: 0.95rem; }
+      .brand-title { font-size: 0.96rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .brand-sub { font-size: 0.76rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+      .nav-actions {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .nav-actions::-webkit-scrollbar { display: none; }
+      .nav-btn {
+        min-height: 40px;
+        padding: 6px 12px;
+        font-size: 0.84rem;
+        white-space: nowrap;
+        flex: 0 0 auto;
+      }
+      .lang-btn {
+        min-height: 36px;
+        padding: 5px 10px;
+        font-size: 0.8rem;
+      }
+      .hero-quick::-webkit-scrollbar { display: none; }
+
+      .tabs {
+        display: flex;
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        white-space: nowrap;
+      }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tab-btn {
+        flex: 0 0 auto;
+        min-height: 42px;
+        white-space: nowrap;
+      }
+
+      .card { padding: 14px; border-radius: 12px; }
+      .layout-grid { gap: 14px; }
+      .layout-grid > *, .item-grid > *, .grid-2 > * { min-width: 0; }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      input[type="tel"],
+      input[type="date"],
+      input[type="number"],
+      input[type="search"],
+      select,
+      textarea {
+        font-size: 16px;
+        min-height: 44px;
+      }
+
+      .btn, .slot-btn, .slot-toggle { min-height: 44px; }
+      .slots-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi-card { padding: 12px; }
+      .kpi-val { font-size: 1.5rem; }
+
+      .backdrop { align-items: flex-end; padding: 0; }
+      .modal {
+        max-width: 100%;
+        border-radius: 18px 18px 0 0;
+        max-height: 92vh;
+        overflow-y: auto;
+        padding: 18px 14px 24px;
+      }
+      .table-wrap { -webkit-overflow-scrolling: touch; }
+    }
+
+    @media (max-width: 380px) {
+      .slots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <button type="button" class="brand-mark" id="brand-home-btn" aria-label="Go to Home and Booking">
+        <div class="logo-badge" aria-hidden="true">AK</div>
+        <div>
+          <p class="brand-title">A.K. Sadguru Polyclinic &amp; Surya Pathlab</p>
+          <p class="brand-sub">Polyclinic &amp; Diagnostic Center</p>
+        </div>
+      </button>
+
+      <nav class="nav-actions" aria-label="Portal Navigation">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="mr" aria-pressed="false">मराठी</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिंदी</button>
+        </div>
+        <button type="button" class="nav-btn" id="nav-home-btn">Public Booking</button>
+        <button type="button" class="nav-btn" id="nav-portal-btn" hidden>My Dashboard</button>
+        <a href="tel:8087732765" class="nav-btn" id="nav-call-link">Call: 8087732765</a>
+        <button type="button" class="nav-btn" id="theme-toggle-btn" title="Toggle Dark/Light Mode" aria-label="Toggle Dark Mode">Dark Mode</button>
+        <span class="role-chip" id="session-role-chip" hidden></span>
+        <div class="login-menu-wrap" id="login-menu-wrap">
+          <button type="button" class="nav-btn primary" id="auth-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="login-dropdown">Login ▾</button>
+          <div class="login-dropdown" id="login-dropdown" role="menu" hidden>
+            <button type="button" class="login-drop-item" role="menuitem" data-quick-login="customer">Customer Login <span>→</span></button>
+            <button type="button" class="login-drop-item" role="menuitem" data-quick-login="doctor">Doctor Login <span>→</span></button>
+            <button type="button" class="login-drop-item" role="menuitem" data-quick-login="admin">Admin Login <span>→</span></button>
+          </div>
+        </div>
+        <button type="button" class="nav-btn danger-outline" id="logout-btn" hidden>Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- VIEW 1: PUBLIC LANDING & BOOKING PAGE -->
+  <section id="view-public">
+    <div class="hero">
+      <div class="container">
+        <span class="hero-kicker" id="hero-kicker">|| Shree Ganeshay Namah ||</span>
+        <h1>Available Facilities &amp; Online Appointment Booking</h1>
+        <p>Select a service, choose a doctor or pathlab test, pick an available slot, and receive your confirmation slip instantly.</p>
+        <div class="hero-quick">
+          <button type="button" class="nav-btn primary" data-quick-login="customer">Patient Login</button>
+          <button type="button" class="nav-btn" data-quick-login="doctor">Doctor Login</button>
+          <button type="button" class="nav-btn" data-quick-login="admin">Admin Login</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="container pull-up">
+      <div class="tabs" role="tablist" aria-label="Service Categories">
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" data-cat="all" id="pub-tab-all">All Services (16)</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="clinic">Polyclinic &amp; Care</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="lab">Diagnostics &amp; Pathlab</button>
+      </div>
+
+      <div class="layout-grid">
+        <!-- Service Cards -->
+        <section class="card" aria-labelledby="dir-heading">
+          <div class="card-header">
+            <h2 id="dir-heading">Available Facilities</h2>
+            <span class="count-note" id="pub-results-count">16 services</span>
+          </div>
+          <label for="pub-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search services</label>
+          <input type="search" id="pub-search" class="search-input" placeholder="Search services (e.g. ECG, Sugar, Corn, Pediatrics)...">
+          <div class="item-grid" id="pub-services-grid"></div>
+        </section>
+
+        <!-- Sticky Booking Form -->
+        <aside class="card booking-sticky" aria-labelledby="book-heading">
+          <div class="card-header">
+            <h2 id="book-heading">Book Your Visit</h2>
+          </div>
+
+          <form id="booking-form" novalidate>
+            <div class="form-group">
+              <label for="bk-service">Selected Service</label>
+              <input type="text" id="bk-service" readonly placeholder="Select a service from the list" required>
+            </div>
+
+            <div class="hint-box" id="bk-hint">
+              For emergencies, call <strong>8087732765</strong> or visit reception directly.
+            </div>
+
+            <div class="form-group">
+              <label for="bk-doctor">Assign Doctor</label>
+              <select id="bk-doctor"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="bk-date">Preferred Date</label>
+              <input type="date" id="bk-date" required>
+            </div>
+
+            <div class="form-group">
+              <label>Available Time Slots</label>
+              <div class="slots-grid" id="bk-slots-grid" role="radiogroup" aria-label="Time slots"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="bk-name">Patient Full Name</label>
+              <input type="text" id="bk-name" placeholder="e.g. Rajesh Patil" required>
+            </div>
+
+            <div class="form-group">
+              <label for="bk-phone">Mobile Number</label>
+              <input type="tel" id="bk-phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+
+            <div class="form-group">
+              <label for="bk-notes">Notes (optional)</label>
+              <textarea id="bk-notes" rows="2" placeholder="Symptoms or preferred details..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
+            <div class="form-msg" id="bk-msg" role="status" aria-live="polite"></div>
+          </form>
+        </aside>
+      </div>
+    </main>
+  </section>
+
+  <!-- VIEW 2: CUSTOMER / PATIENT DASHBOARD -->
+  <section id="view-customer" hidden>
+    <main class="container">
+      <div class="dash-head">
+        <div>
+          <h1>Patient Dashboard</h1>
+          <p id="cust-welcome">Manage your appointments, view prescriptions, and track lab report status.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="cust-new-booking-btn">+ Book New Appointment</button>
+      </div>
+
+      <div class="kpi-grid" id="cust-kpis"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>My Appointments &amp; Lab Updates</h2>
+          <div class="tabs" style="box-shadow:none;padding:3px;">
+            <button type="button" class="tab-btn active" data-cust-filter="upcoming">Upcoming</button>
+            <button type="button" class="tab-btn" data-cust-filter="past">Past / Cancelled</button>
+            <button type="button" class="tab-btn" data-cust-filter="all">All</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ref</th>
+                <th>Service</th>
+                <th>Date &amp; Time</th>
+                <th>Status</th>
+                <th>Doctor Notes / Prescription / Lab Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="cust-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- VIEW 3: DOCTOR DASHBOARD -->
+  <section id="view-doctor" hidden>
+    <main class="container">
+      <div class="dash-head">
+        <div>
+          <h1>Doctor Dashboard</h1>
+          <p id="doc-welcome">Review appointment queue, record clinical notes/prescriptions, and toggle available slots.</p>
+        </div>
+        <div class="form-group" style="margin:0;min-width:220px;">
+          <label for="doc-slot-date" style="font-size:0.8rem;">Toggle Slot Availability For Date</label>
+          <input type="date" id="doc-slot-date">
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="doc-kpis"></div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-header">
+          <h3>Available Time Slots Control</h3>
+          <span class="count-note">Click a slot to turn it ON (green) or OFF (red) for the selected date</span>
+        </div>
+        <div class="slot-toggle-grid" id="doc-slot-toggles"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Appointment Queue</h2>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="doc-search" placeholder="Search patient name, ref, or service...">
+          <select id="doc-status-filter">
+            <option value="all">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="In Consultation">In Consultation</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ref &amp; Date</th>
+                <th>Patient</th>
+                <th>Service</th>
+                <th>Status</th>
+                <th>Clinical Notes / Lab Advice</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="doc-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- VIEW 4: ADMIN DASHBOARD -->
+  <section id="view-admin" hidden>
+    <main class="container">
+      <div class="dash-head">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p>Oversee all clinic bookings, manage services, doctors, customers, and export CSV reports.</p>
+        </div>
+        <button type="button" class="btn btn-accent" id="admin-export-csv-btn">Export Bookings CSV</button>
+      </div>
+
+      <div class="kpi-grid" id="admin-kpis"></div>
+
+      <div class="tabs" style="margin-bottom:16px;" role="tablist" aria-label="Admin sections">
+        <button type="button" class="tab-btn active" data-admin-tab="bookings">All Bookings</button>
+        <button type="button" class="tab-btn" data-admin-tab="services">Services (16+)</button>
+        <button type="button" class="tab-btn" data-admin-tab="doctors">Doctors</button>
+        <button type="button" class="tab-btn" data-admin-tab="customers">Customers</button>
+      </div>
+
+      <!-- Admin Tab: Bookings -->
+      <div class="card" id="admin-panel-bookings">
+        <div class="card-header">
+          <h2>All Bookings Manager</h2>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="adm-search" placeholder="Search ref, patient, phone, or service...">
+          <select id="adm-status-filter">
+            <option value="all">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="In Consultation">In Consultation</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ref</th>
+                <th>Patient</th>
+                <th>Service</th>
+                <th>Doctor</th>
+                <th>Date &amp; Slot</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adm-bookings-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Tab: Services -->
+      <div class="card" id="admin-panel-services" hidden>
+        <div class="card-header">
+          <h2>Manage Clinic &amp; Pathlab Services</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="adm-add-service-btn">+ Add Service</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>English Name</th>
+                <th>Marathi Name</th>
+                <th>Category</th>
+                <th>Badge</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adm-services-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Tab: Doctors -->
+      <div class="card" id="admin-panel-doctors" hidden>
+        <div class="card-header">
+          <h2>Manage Doctors</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="adm-add-doctor-btn">+ Add Doctor</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Specialty</th>
+                <th>Email (Login)</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adm-doctors-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Tab: Customers -->
+      <div class="card" id="admin-panel-customers" hidden>
+        <div class="card-header">
+          <h2>Registered Customers / Patients</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Full Name</th>
+                <th>Mobile Number</th>
+                <th>Total Bookings</th>
+                <th>Demo / Login PIN</th>
+              </tr>
+            </thead>
+            <tbody id="adm-customers-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <span id="footer-brand">&copy; 2026 A.K. Sadguru Polyclinic &amp; Surya Pathlab &middot; Phone: <a href="tel:8087732765"><strong>8087732765</strong></a></span>
+      <span id="footer-right">Self-contained localStorage demo &middot; Zero external CDN dependencies.</span>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: UNIFIED ROLE-BASED LOGIN -->
+  <div class="backdrop" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="login-title">Portal Login</h3>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="login-modal">Close</button>
+      </div>
+
+      <div class="tabs" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:14px;box-shadow:none;">
+        <button type="button" class="tab-btn active" data-login-role="customer">Customer Login</button>
+        <button type="button" class="tab-btn" data-login-role="doctor">Doctor Login</button>
+        <button type="button" class="tab-btn" data-login-role="admin">Admin Login</button>
+      </div>
+
+      <div class="demo-box" id="login-demo-box"></div>
+
+      <!-- Customer Login Form -->
+      <form id="login-form-customer" novalidate>
+        <div class="form-group">
+          <label for="lc-phone">Mobile Number (10 digits)</label>
+          <input type="tel" id="lc-phone" maxlength="10" placeholder="9876543210" required>
+        </div>
+        <div class="form-group">
+          <label for="lc-pin">4-Digit PIN</label>
+          <input type="password" id="lc-pin" maxlength="6" placeholder="1234" required>
+        </div>
+        <div class="form-group" id="lc-name-group" hidden>
+          <label for="lc-name">Full Name</label>
+          <input type="text" id="lc-name" placeholder="e.g. Amit Deshmukh">
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin:-4px 0 10px;">
+          <button type="button" class="link-btn" id="lc-toggle-register">Register New Customer</button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="lc-submit-btn">Login as Customer</button>
+        <div class="form-msg" id="lc-msg" role="alert"></div>
+      </form>
+
+      <!-- Doctor Login Form -->
+      <form id="login-form-doctor" hidden novalidate>
+        <div class="form-group">
+          <label for="ld-email">Doctor Email</label>
+          <input type="email" id="ld-email" placeholder="doctor@sadguruclinic.in" required>
+        </div>
+        <div class="form-group">
+          <label for="ld-pass">Password</label>
+          <input type="password" id="ld-pass" placeholder="doctor123" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Login as Doctor</button>
+        <div class="form-msg" id="ld-msg" role="alert"></div>
+      </form>
+
+      <!-- Admin Login Form -->
+      <form id="login-form-admin" hidden novalidate>
+        <div class="form-group">
+          <label for="la-email">Admin Email</label>
+          <input type="email" id="la-email" placeholder="admin@sadguruclinic.in" required>
+        </div>
+        <div class="form-group">
+          <label for="la-pass">Password</label>
+          <input type="password" id="la-pass" placeholder="admin123" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Login as Admin</button>
+        <div class="form-msg" id="la-msg" role="alert"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CONFIRMATION / APPOINTMENT SLIP -->
+  <div class="backdrop" id="slip-modal" role="dialog" aria-modal="true" aria-labelledby="slip-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="slip-title">Appointment Slip</h3>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-slip-btn" data-close-modal="slip-modal">Close</button>
+      </div>
+      <div class="slip" id="slip-body"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="slip-copy-btn">Copy Slip</button>
+        <button type="button" class="btn btn-secondary" id="slip-print-btn">Print Slip</button>
+        <button type="button" class="btn btn-whatsapp" id="slip-wa-btn">WhatsApp</button>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" data-close-modal="slip-modal">Done</button>
+    </div>
+  </div>
+
+  <!-- MODAL 3: RESCHEDULE APPOINTMENT -->
+  <div class="backdrop" id="resched-modal" role="dialog" aria-modal="true" aria-labelledby="resched-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="resched-title">Reschedule Appointment</h3>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="resched-modal">Close</button>
+      </div>
+      <form id="resched-form">
+        <input type="hidden" id="rs-ref">
+        <div class="form-group">
+          <label for="rs-date">New Date</label>
+          <input type="date" id="rs-date" required>
+        </div>
+        <div class="form-group">
+          <label for="rs-slot">New Time Slot</label>
+          <select id="rs-slot" required></select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save New Slot</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: DOCTOR CLINICAL NOTES -->
+  <div class="backdrop" id="notes-modal" role="dialog" aria-modal="true" aria-labelledby="notes-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="notes-title">Clinical Notes &amp; Prescription</h3>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="notes-modal">Close</button>
+      </div>
+      <form id="notes-form">
+        <input type="hidden" id="nt-ref">
+        <p id="nt-patient-meta" style="margin:0 0 10px;font-size:0.9rem;color:var(--muted);"></p>
+        <div class="form-group">
+          <label for="nt-status">Appointment Status</label>
+          <select id="nt-status">
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="In Consultation">In Consultation</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="nt-rx">Clinical Notes / Prescription Summary</label>
+          <textarea id="nt-rx" rows="4" placeholder="Diagnosis, medicines, dosage, follow-up..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="nt-lab">Lab Advice / Report Status</label>
+          <input type="text" id="nt-lab" placeholder="e.g. CBC advised / Report Ready / Sample Collected">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save &amp; Sync to Patient View</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: ADMIN ADD/EDIT SERVICE -->
+  <div class="backdrop" id="service-modal" role="dialog" aria-modal="true" aria-labelledby="svc-modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="svc-modal-title">Add / Edit Service</h3>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="service-modal">Close</button>
+      </div>
+      <form id="service-form">
+        <input type="hidden" id="sv-id">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="sv-name">English Name</label>
+            <input type="text" id="sv-name" required>
+          </div>
+          <div class="form-group">
+            <label for="sv-mr">Marathi Name</label>
+            <input type="text" id="sv-mr" required>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="sv-cat">Category</label>
+            <select id="sv-cat">
+              <option value="clinic">Polyclinic &amp; Care</option>
+              <option value="lab">Diagnostics &amp; Pathlab</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sv-badge">Badge Label</label>
+            <input type="text" id="sv-badge" placeholder="Consultation / Procedure / Pathlab" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="sv-desc">Description</label>
+          <input type="text" id="sv-desc" required>
+        </div>
+        <div class="form-group">
+          <label for="sv-hint">Patient Hint / Prep Note</label>
+          <input type="text" id="sv-hint">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save Service</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 6: ADMIN ADD DOCTOR -->
+  <div class="backdrop" id="doctor-modal" role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="doc-modal-title">Add Doctor</h3>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="doctor-modal">Close</button>
+      </div>
+      <form id="doctor-form">
+        <div class="form-group">
+          <label for="dr-name">Doctor Name</label>
+          <input type="text" id="dr-name" placeholder="Dr. ..." required>
+        </div>
+        <div class="form-group">
+          <label for="dr-spec">Specialty</label>
+          <input type="text" id="dr-spec" placeholder="General Physician / Pediatrics" required>
+        </div>
+        <div class="form-group">
+          <label for="dr-email">Login Email</label>
+          <input type="email" id="dr-email" placeholder="drname@sadguruclinic.in" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Add Doctor</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const CLINIC_PHONE = "918087732765";
+    const LANG_KEY = "ak_sadguru_lang";
+    const LAST_LOGIN_ROLE_KEY = "aks_last_login_role_v1";
+    const KEYS = {
+      services: "aks_services_v3",
+      doctors: "aks_doctors_v3",
+      customers: "aks_customers_v3",
+      bookings: "aks_bookings_v3",
+      disabledSlots: "aks_disabled_slots_v3",
+      session: "aks_session_v3",
+      theme: "aks_theme_v3"
+    };
+
+    const I18N = {
+      en: {
+        kicker: "|| Shree Ganeshay Namah ||",
+        brandTitle: "A.K. Sadguru Polyclinic & Surya Pathlab",
+        brandSub: "Polyclinic & Diagnostic Center",
+        navHome: "Public Booking",
+        navCall: "Call: 8087732765",
+        darkMode: "Dark Mode",
+        lightMode: "Light Mode",
+        loginPortal: "Login / Portal",
+        logout: "Logout",
+        patientLogin: "Patient Login",
+        doctorLogin: "Doctor Login",
+        adminLogin: "Admin Login",
+        patientDashboard: "Patient Dashboard",
+        doctorDashboard: "Doctor Dashboard",
+        adminDashboard: "Admin Dashboard",
+        heroTitle: "Available Facilities & Online Appointment Booking",
+        heroSub: "Select a service, choose a doctor or pathlab test, pick an available slot, and receive your confirmation slip instantly.",
+        tabAll: "All Services",
+        tabClinic: "Polyclinic & Care",
+        tabLab: "Diagnostics & Pathlab",
+        dirHeading: "Available Facilities",
+        searchPlaceholder: "Search services (e.g. ECG, Sugar, Corn, Pediatrics)...",
+        serviceSingular: "service",
+        servicePlural: "services",
+        noServices: "No matching services found.",
+        selectedLabel: "Selected",
+        selectLabel: "Select →",
+        bookHeading: "Book Your Visit",
+        lblSelectedService: "Selected Service",
+        phSelectedService: "Select a service from the list",
+        defaultHint: "For emergencies, call 8087732765 or visit reception directly.",
+        lblAssignDoctor: "Assign Doctor",
+        lblDate: "Preferred Date",
+        lblSlots: "Available Time Slots",
+        lblPatientName: "Patient Full Name",
+        phPatientName: "e.g. Rajesh Patil",
+        lblMobile: "Mobile Number",
+        phMobile: "10-digit mobile number",
+        lblNotes: "Notes (optional)",
+        phNotes: "Symptoms or preferred details...",
+        confirmBooking: "Confirm Booking",
+        confirmTitle: "Booking Confirmed",
+        slipTitle: "Appointment Slip",
+        copySlip: "Copy Slip",
+        copied: "Copied!",
+        printSlip: "Print Slip",
+        whatsapp: "WhatsApp",
+        done: "Done",
+        close: "Close",
+        reschedule: "Reschedule",
+        cancel: "Cancel",
+        save: "Save",
+        exportCsv: "Export Bookings CSV",
+        addNoteRx: "Notes / Rx",
+        consult: "Consult",
+        complete: "Complete",
+        bookNew: "+ Book New Appointment",
+        loginTitle: "Portal Login",
+        roleCustomer: "Customer",
+        roleDoctor: "Doctor",
+        roleAdmin: "Admin",
+        footerRight: "Self-contained localStorage demo · Zero external CDN dependencies.",
+        custTitle: "Patient Dashboard",
+        docTitle: "Doctor Dashboard",
+        admTitle: "Admin Dashboard",
+        kpiTotalBookings: "Total Bookings",
+        kpiUpcoming: "Upcoming",
+        kpiCompleted: "Completed",
+        kpiCancelled: "Cancelled",
+        kpiTodayQueue: "Today's Queue",
+        kpiPending: "Pending",
+        kpiInConsult: "In Consultation",
+        status: {
+          "Pending": "Pending",
+          "Confirmed": "Confirmed",
+          "In Consultation": "In Consultation",
+          "Completed": "Completed",
+          "Cancelled": "Cancelled"
+        },
+        thRef: "Ref",
+        thService: "Service",
+        thDateTime: "Date & Time",
+        thStatus: "Status",
+        thNotesLab: "Doctor Notes / Prescription / Lab Status",
+        thActions: "Actions",
+        thPatient: "Patient",
+        thDoctor: "Doctor",
+        phoneLabel: "Phone"
+      },
+      mr: {
+        kicker: "|| श्री गणेशाय नमः ||",
+        brandTitle: "ए.के. सदगुरू पॉलिक्लिनिक अँन्ड सुर्या पॅथलॅब",
+        brandSub: "पॉलिक्लिनिक आणि पॅथोलॉजी सेंटर",
+        navHome: "ऑनलाइन बुकिंग",
+        navCall: "Call: 8087732765",
+        darkMode: "Dark Mode",
+        lightMode: "Light Mode",
+        loginPortal: "Login / Portal",
+        logout: "Logout",
+        patientLogin: "रुग्ण Login",
+        doctorLogin: "डॉक्टर Login",
+        adminLogin: "Admin Login",
+        patientDashboard: "रुग्ण Dashboard",
+        doctorDashboard: "डॉक्टर Dashboard",
+        adminDashboard: "Admin Panel",
+        heroTitle: "उपलब्ध सुविधा आणि ऑनलाइन अपॉइंटमेंट बुकिंग",
+        heroSub: "उपलब्ध सुविधा निवडा, डॉक्टर किंवा Pathlab तपासणी ठरवा, वेळ निवडा आणि लगेच बुकिंग स्लिप मिळवा.",
+        tabAll: "सर्व सुविधा",
+        tabClinic: "पॉलिक्लिनिक व उपचार",
+        tabLab: "तपासण्या व Pathlab",
+        dirHeading: "उपलब्ध सुविधा",
+        searchPlaceholder: "सुविधा शोधा (उदा. ECG, Sugar, CORN, बालरोग)...",
+        serviceSingular: "सुविधा",
+        servicePlural: "सुविधा",
+        noServices: "कोणतीही सुविधा सापडली नाही.",
+        selectedLabel: "निवडलेली",
+        selectLabel: "निवडा →",
+        bookHeading: "अपॉइंटमेंट बुक करा",
+        lblSelectedService: "निवडलेली सुविधा",
+        phSelectedService: "यादीतून सुविधा निवडा",
+        defaultHint: "आपत्कालीन स्थितीत 8087732765 वर Call करा किंवा थेट रिसेप्शनला भेट द्या.",
+        lblAssignDoctor: "डॉक्टर निवडा",
+        lblDate: "पसंतीची तारीख",
+        lblSlots: "उपलब्ध वेळा (AM/PM)",
+        lblPatientName: "रुग्णाचे पूर्ण नाव",
+        phPatientName: "उदा. राजेश पाटील",
+        lblMobile: "मोबाईल नंबर",
+        phMobile: "10 अंकी मोबाईल नंबर",
+        lblNotes: "सूचना (ऐच्छिक)",
+        phNotes: "लक्षणे किंवा इतर माहिती...",
+        confirmBooking: "बुकिंग निश्चित करा",
+        confirmTitle: "बुकिंग निश्चित झाले",
+        slipTitle: "अपॉइंटमेंट स्लिप",
+        copySlip: "Copy स्लिप",
+        copied: "कॉपी झाले!",
+        printSlip: "Print स्लिप",
+        whatsapp: "WhatsApp",
+        done: "पूर्ण",
+        close: "बंद करा",
+        reschedule: "वेळ बदला",
+        cancel: "रद्द करा",
+        save: "जतन करा",
+        exportCsv: "Export CSV",
+        addNoteRx: "नोंद / Rx",
+        consult: "तपासणी",
+        complete: "पूर्ण",
+        bookNew: "+ नवीन अपॉइंटमेंट बुक करा",
+        loginTitle: "Portal Login",
+        roleCustomer: "रुग्ण",
+        roleDoctor: "डॉक्टर",
+        roleAdmin: "Admin",
+        footerRight: "ब्राउझरमध्ये स्थानिकरीत्या जतन (localStorage डेमो).",
+        custTitle: "रुग्ण Dashboard",
+        docTitle: "डॉक्टर Dashboard",
+        admTitle: "Admin Panel",
+        kpiTotalBookings: "एकूण बुकिंग",
+        kpiUpcoming: "येणारी",
+        kpiCompleted: "पूर्ण",
+        kpiCancelled: "रद्द",
+        kpiTodayQueue: "आजची रांग",
+        kpiPending: "प्रलंबित",
+        kpiInConsult: "तपासणी सुरू",
+        status: {
+          "Pending": "प्रलंबित",
+          "Confirmed": "निश्चित",
+          "In Consultation": "तपासणी सुरू",
+          "Completed": "पूर्ण",
+          "Cancelled": "रद्द"
+        },
+        thRef: "Ref ID",
+        thService: "सुविधा",
+        thDateTime: "तारीख व वेळ",
+        thStatus: "स्थिती",
+        thNotesLab: "डॉक्टरांच्या नोंदी / Rx / लॅब स्थिती",
+        thActions: "कृती",
+        thPatient: "रुग्ण",
+        thDoctor: "डॉक्टर",
+        phoneLabel: "Call"
+      },
+      hi: {
+        kicker: "|| श्री गणेशाय नमः ||",
+        brandTitle: "ए.के. सद्गुरु पॉलीक्लिनिक एंड सूर्या पैथलैब",
+        brandSub: "पॉलीक्लिनिक एवं डायग्नोस्टिक सेंटर",
+        navHome: "ऑनलाइन बुकिंग",
+        navCall: "Call: 8087732765",
+        darkMode: "Dark Mode",
+        lightMode: "Light Mode",
+        loginPortal: "Login / Portal",
+        logout: "Logout",
+        patientLogin: "मरीज़ Login",
+        doctorLogin: "डॉक्टर Login",
+        adminLogin: "Admin Login",
+        patientDashboard: "मरीज़ Dashboard",
+        doctorDashboard: "डॉक्टर Dashboard",
+        adminDashboard: "Admin Panel",
+        heroTitle: "उपलब्ध सुविधाएँ और ऑनलाइन अपॉइंटमेंट बुकिंग",
+        heroSub: "उपलब्ध सेवा चुनें, डॉक्टर या Pathlab जांच तय करें, समय चुनें और तुरंत बुकिंग स्लिप प्राप्त करें।",
+        tabAll: "सभी सेवाएँ",
+        tabClinic: "पॉलीक्लिनिक व उपचार",
+        tabLab: "जांच व Pathlab",
+        dirHeading: "उपलब्ध सुविधाएँ",
+        searchPlaceholder: "सेवाएँ खोजें (जैसे ECG, Sugar, CORN, बाल रोग)...",
+        serviceSingular: "सेवा",
+        servicePlural: "सेवाएँ",
+        noServices: "कोई सेवा नहीं मिली।",
+        selectedLabel: "चयनित",
+        selectLabel: "चुनें →",
+        bookHeading: "अपनी विज़िट बुक करें",
+        lblSelectedService: "चयनित सेवा",
+        phSelectedService: "सूची से सेवा चुनें",
+        defaultHint: "आपातकालीन स्थिति में 8087732765 पर Call करें या सीधे रिसेप्शन पर आएँ।",
+        lblAssignDoctor: "डॉक्टर चुनें",
+        lblDate: "पसंदीदा तारीख",
+        lblSlots: "उपलब्ध समय स्लॉट (AM/PM)",
+        lblPatientName: "मरीज़ का पूरा नाम",
+        phPatientName: "जैसे राजेश पाटिल",
+        lblMobile: "मोबाइल नंबर",
+        phMobile: "10 अंकों का मोबाइल नंबर",
+        lblNotes: "नोट्स (वैकल्पिक)",
+        phNotes: "लक्षण या अन्य जानकारी...",
+        confirmBooking: "बुकिंग की पुष्टि करें",
+        confirmTitle: "बुकिंग की पुष्टि हुई",
+        slipTitle: "अपॉइंटमेंट स्लिप",
+        copySlip: "Copy स्लिप",
+        copied: "कॉपी हो गया!",
+        printSlip: "Print स्लिप",
+        whatsapp: "WhatsApp",
+        done: "पूर्ण",
+        close: "बंद करें",
+        reschedule: "समय बदलें",
+        cancel: "रद्द करें",
+        save: "सेव करें",
+        exportCsv: "Export CSV",
+        addNoteRx: "नोट्स / Rx",
+        consult: "परामर्श",
+        complete: "पूर्ण",
+        bookNew: "+ नई अपॉइंटमेंट बुक करें",
+        loginTitle: "Portal Login",
+        roleCustomer: "मरीज़",
+        roleDoctor: "डॉक्टर",
+        roleAdmin: "Admin",
+        footerRight: "ब्राउज़र में स्थानीय रूप से सेव (localStorage डेमो)।",
+        custTitle: "मरीज़ Dashboard",
+        docTitle: "डॉक्टर Dashboard",
+        admTitle: "Admin Panel",
+        kpiTotalBookings: "कुल बुकिंग",
+        kpiUpcoming: "आगामी",
+        kpiCompleted: "पूर्ण",
+        kpiCancelled: "रद्द",
+        kpiTodayQueue: "आज की कतार",
+        kpiPending: "लंबित",
+        kpiInConsult: "परामर्श जारी",
+        status: {
+          "Pending": "लंबित",
+          "Confirmed": "पुष्ट",
+          "In Consultation": "परामर्श जारी",
+          "Completed": "पूर्ण",
+          "Cancelled": "रद्द"
+        },
+        thRef: "Ref ID",
+        thService: "सेवा",
+        thDateTime: "तारीख व समय",
+        thStatus: "स्थिति",
+        thNotesLab: "डॉक्टर नोट्स / Rx / लैब स्थिति",
+        thActions: "कार्रवाई",
+        thPatient: "मरीज़",
+        thDoctor: "डॉक्टर",
+        phoneLabel: "Call"
+      }
+    };
+
+    const SERVICES_HI = {
+      "svc-1": { name: "Day-Care", desc: "कम समय की चिकित्सीय निगरानी और ओपीडी देखभाल।", badge: "पॉलीक्लिनिक", hint: "आने से पहले बेड की उपलब्धता जानने के लिए 8087732765 पर Call करें।" },
+      "svc-2": { name: "भर्ती (एडमिट) सुविधा", desc: "अधिक देखभाल की आवश्यकता होने पर भर्ती की सुविधा।", badge: "पॉलीक्लिनिक", hint: "भर्ती के लिए पुराने पर्चे और ID प्रूफ साथ लाएँ।" },
+      "svc-3": { name: "रक्तचाप (BP) उपचार", desc: "BP की जांच, मूल्यांकन और उपचार।", badge: "परामर्श", hint: "अपनी वर्तमान BP दवाओं की सूची और पुरानी रिपोर्ट साथ लाएँ।" },
+      "svc-4": { name: "शुगर जांच और उपचार", desc: "ब्लड शुगर की जांच और मधुमेह प्रबंधन।", badge: "Pathlab व उपचार", hint: "फास्टिंग ब्लड शुगर के लिए 8–10 घंटे खाली पेट रहना ज़रूरी है।" },
+      "svc-5": { name: "मेडिसिन (सामान्य चिकित्सा)", desc: "सामान्य रोगों का परामर्श एवं उपचार।", badge: "परामर्श", hint: "अपनी चल रही दवाइयों के साथ समय से 10 मिनट पहले आएँ।" },
+      "svc-6": { name: "भाप देना (नेबुलाइजेशन)", desc: "सांस की तकलीफ के लिए भाप / नेबुलाइजेशन थेरेपी।", badge: "प्रक्रिया", hint: "वॉक-इन और अपॉइंटमेंट दोनों स्लॉट उपलब्ध हैं।" },
+      "svc-7": { name: "टांके लगाना", desc: "छोटे घावों की सफाई और टांके लगाने की देखभाल।", badge: "प्रक्रिया", hint: "तेज़ रक्तस्राव होने पर तुरंत क्लिनिक आएँ या 8087732765 पर Call करें।" },
+      "svc-8": { name: "शरीर की गांठें निकालना", desc: "त्वचा या शरीर की गांठों की जांच और निकालने की प्रक्रिया।", badge: "प्रक्रिया", hint: "प्रक्रिया से पहले डॉक्टर द्वारा प्रारंभिक जांच की जाती है।" },
+      "svc-9": { name: "तिल व मस्से निकालना", desc: "तिल और मस्सों को सुरक्षित रूप से निकालना।", badge: "प्रक्रिया", hint: "हटाने से पहले त्वचा की संक्षिप्त जांच की जाएगी।" },
+      "svc-10": { name: "CORN (गट्टा) निकालना", desc: "पैर या त्वचा के CORN (गट्टे) को सुरक्षित रूप से निकालना।", badge: "प्रक्रिया", hint: "प्रक्रिया के बाद आरामदायक खुले जूते/चप्पल पहनें।" },
+      "svc-11": { name: "Copper-T लगाना", desc: "IUD / Copper-T लगाने हेतु परामर्श और प्रक्रिया।", badge: "महिला स्वास्थ्य", hint: "सही समय की पुष्टि के लिए कृपया डॉक्टर से परामर्श करें।" },
+      "svc-12": { name: "स्त्रीरोग (मासिक धर्म विकार)", desc: "मासिक धर्म संबंधी समस्याओं और महिला स्वास्थ्य की देखभाल।", badge: "महिला स्वास्थ्य", hint: "यदि पुरानी सोनोग्राफी या लैब रिपोर्ट हो तो साथ लाएँ।" },
+      "svc-13": { name: "बाल रोग", desc: "शिशुओं और बच्चों के लिए सामान्य स्वास्थ्य देखभाल और परामर्श।", badge: "बाल देखभाल", hint: "जांच के लिए आते समय बच्चे का टीकाकरण कार्ड साथ लाएँ।" },
+      "svc-14": { name: "PRP Therapy", desc: "प्लेटलेट-रिच प्लाज्मा (PRP Therapy) सत्र।", badge: "थेरेपी", hint: "सत्र संख्या और देखभाल की योजना के लिए परामर्श लें।" },
+      "svc-15": { name: "ECG", desc: "हृदय की गति और लय की जांच (ECG)।", badge: "डायग्नोस्टिक", hint: "ECG से पहले छाती पर तेल या लोशन न लगाएँ।" },
+      "svc-16": { name: "रक्त, मूत्र एवं बलगम जांच", desc: "सूर्या पैथलैब में संपूर्ण डायग्नोस्टिक लैब जांच।", badge: "सूर्या पैथलैब", hint: "कुछ रक्त जांचों के लिए सुबह खाली पेट रहना आवश्यक है। 8087732765 पर Call करें।" }
+    };
+
+    const SERVICES_MR = {
+      "svc-1": { name: "Day-Care", desc: "अल्पकालीन वैद्यकीय निगराणी आणि ओपीडी उपचार.", badge: "पॉलिक्लिनिक", hint: "येण्यापूर्वी बेड उपलब्धतेसाठी 8087732765 वर Call करा." },
+      "svc-2": { desc: "जास्त उपचारांची गरज असल्यास रुग्ण दाखल करण्याची सोय.", badge: "पॉलिक्लिनिक", hint: "अॅडमिट होण्यासाठी जुनी कागदपत्रे व ID प्रूफ सोबत आणा." },
+      "svc-3": { name: "रक्तदाब (BP) उपचार", desc: "BP तपासणी, मूल्यांकन आणि उपचार.", badge: "सल्ला", hint: "सध्याची BP औषधे आणि जुने रिडिंग सोबत आणा." },
+      "svc-4": { desc: "रक्तातील साखरेची तपासणी आणि मधुमेह उपचार.", badge: "Pathlab व उपचार", hint: "फास्टिंग शुगर तपासणीसाठी 8–10 तास उपाशी पोटी राहा." },
+      "svc-5": { desc: "सर्वसाधारण आजारांवर डॉक्टरांचा सल्ला व उपचार.", badge: "सल्ला", hint: "वेळेपूर्वी 10 मिनिटे या आणि चालू औषधांची माहिती सोबत ठेवा." },
+      "svc-6": { desc: "श्वसनाच्या त्रासासाठी वाफ / नेब्युलायझेशन.", badge: "प्रक्रिया", hint: "वॉक-इन आणि अपॉइंटमेंट दोन्ही वेळा उपलब्ध आहेत." },
+      "svc-7": { desc: "किरकोळ जखमांची स्वच्छता व टाके घालण्याची सोय.", badge: "प्रक्रिया", hint: "जास्त रक्तस्राव असल्यास तात्काळ क्लिनिकमध्ये या किंवा 8087732765 वर Call करा." },
+      "svc-8": { desc: "अंगावरील गाठींची तपासणी आणि काढण्याची छोटी शस्त्रक्रिया.", badge: "प्रक्रिया", hint: "प्रक्रियेपूर्वी डॉक्टरांकडून प्राथमिक तपासणी केली जाते." },
+      "svc-9": { desc: "मरसा व चामखिळ सुरक्षितपणे काढणे.", badge: "प्रक्रिया", hint: "काढण्यापूर्वी त्वचेची तपासणी केली जाईल." },
+      "svc-10": { name: "कुरूप काढणे (CORN)", desc: "पायावरील/त्वचेवरील CORN सुरक्षितपणे काढणे.", badge: "प्रक्रिया", hint: "प्रक्रियेनंतर आरामदायक उघडे चप्पल वापरा." },
+      "svc-11": { name: "Copper-T बसवणे", desc: "IUD / Copper-T बसवण्यासंबंधी सल्ला आणि प्रक्रिया.", badge: "स्त्री आरोग्य", hint: "योग्य वेळेसाठी डॉक्टरांचा सल्ला घ्या." },
+      "svc-12": { desc: "मासिक पाळीच्या तक्रारी व स्त्रीरोग उपचार.", badge: "स्त्री आरोग्य", hint: "जुने सोनोग्राफी किंवा लॅब रिपोर्ट असल्यास सोबत आणा." },
+      "svc-13": { desc: "लहान मुलांची तपासणी, सल्ला व उपचार.", badge: "बालरोग", hint: "तपासणीसाठी मुलाचे लसीकरण कार्ड सोबत आणा." },
+      "svc-14": { name: "PRP Therapy", desc: "प्लेटलेट-रिच प्लाझ्मा (PRP Therapy) सत्रे.", badge: "थेरेपी", hint: "उपचार योजना ठरवण्यासाठी डॉक्टरांचा सल्ला घ्या." },
+      "svc-15": { name: "ECG", desc: "हृदयाची तपासणी (ECG).", badge: "निदान तपासणी", hint: "ECG पूर्वी छातीवर तेल किंवा क्रीम लावू नका." },
+      "svc-16": { desc: "सुर्या पॅथलॅब येथे रक्त, लघवी व थुंकीच्या तपासण्या.", badge: "सुर्या पॅथलॅब", hint: "काही रक्त तपासण्यांसाठी उपाशी पोटी येणे आवश्यक असते. 8087732765 वर Call करा." }
+    };
+
+    let currentLang = localStorage.getItem(LANG_KEY) || "en";
+    if (!I18N[currentLang]) currentLang = "en";
+
+    const t = () => I18N[currentLang] || I18N.en;
+
+    function svcText(s, field) {
+      if (currentLang === "hi" && SERVICES_HI[s.id]?.[field]) return SERVICES_HI[s.id][field];
+      if (currentLang === "mr") {
+        if (field === "name") return s.mr || s.name;
+        if (SERVICES_MR[s.id]?.[field]) return SERVICES_MR[s.id][field];
+      }
+      return s[field] || "";
+    }
+
+    function applyLanguage(lang) {
+      currentLang = I18N[lang] ? lang : "en";
+      localStorage.setItem(LANG_KEY, currentLang);
+      document.documentElement.lang = currentLang;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.setAttribute("aria-pressed", btn.dataset.lang === currentLang ? "true" : "false");
+      });
+
+      const d = t();
+      // Header & Hero
+      const kickerEl = $("hero-kicker");
+      if (kickerEl) kickerEl.textContent = d.kicker;
+      document.querySelector(".brand-title").textContent = d.brandTitle;
+      document.querySelector(".brand-sub").textContent = d.brandSub;
+      $("nav-home-btn").textContent = d.navHome;
+      $("nav-call-link").textContent = d.navCall;
+      $("auth-btn").textContent = d.loginPortal + " ▾";
+      $("logout-btn").textContent = d.logout;
+      $("theme-toggle-btn").textContent =
+        document.documentElement.getAttribute("data-theme") === "dark" ? d.lightMode : d.darkMode;
+
+      const quickCust = document.querySelector('[data-quick-login="customer"]');
+      const quickDoc = document.querySelector('[data-quick-login="doctor"]');
+      const quickAdm = document.querySelector('[data-quick-login="admin"]');
+      if (quickCust) quickCust.textContent = d.patientLogin;
+      if (quickDoc) quickDoc.textContent = d.doctorLogin;
+      if (quickAdm) quickAdm.textContent = d.adminLogin;
+
+      document.querySelector("#view-public .hero h1").textContent = d.heroTitle;
+      document.querySelector("#view-public .hero p").textContent = d.heroSub;
+
+      // Public Tabs & Directory
+      document.querySelector('[data-cat="clinic"]').textContent = d.tabClinic;
+      document.querySelector('[data-cat="lab"]').textContent = d.tabLab;
+      $("dir-heading").textContent = d.dirHeading;
+      $("pub-search").placeholder = d.searchPlaceholder;
+
+      // Booking Form Labels
+      $("book-heading").textContent = d.bookHeading;
+      document.querySelector('label[for="bk-service"]').textContent = d.lblSelectedService;
+      $("bk-service").placeholder = d.phSelectedService;
+      document.querySelector('label[for="bk-doctor"]').textContent = d.lblAssignDoctor;
+      document.querySelector('label[for="bk-date"]').textContent = d.lblDate;
+      const slotsLabel = $("bk-slots-grid").previousElementSibling;
+      if (slotsLabel) slotsLabel.textContent = d.lblSlots;
+      document.querySelector('label[for="bk-name"]').textContent = d.lblPatientName;
+      $("bk-name").placeholder = d.phPatientName;
+      document.querySelector('label[for="bk-phone"]').textContent = d.lblMobile;
+      $("bk-phone").placeholder = d.phMobile;
+      document.querySelector('label[for="bk-notes"]').textContent = d.lblNotes;
+      $("bk-notes").placeholder = d.phNotes;
+      document.querySelector('#booking-form button[type="submit"]').textContent = d.confirmBooking;
+
+      // Slip & Login Modals
+      $("slip-title").textContent = d.slipTitle;
+      $("slip-copy-btn").textContent = d.copySlip;
+      $("slip-print-btn").textContent = d.printSlip;
+      $("slip-wa-btn").textContent = d.whatsapp;
+      $("login-title").textContent = d.loginTitle;
+      document.querySelector('[data-login-role="customer"]').textContent = d.roleCustomer + " Login";
+      document.querySelector('[data-login-role="doctor"]').textContent = d.roleDoctor + " Login";
+      document.querySelector('[data-login-role="admin"]').textContent = d.roleAdmin + " Login";
+      document.querySelectorAll('#login-dropdown [data-quick-login="customer"]').forEach(el => { el.firstChild.textContent = d.roleCustomer + " Login "; });
+      document.querySelectorAll('#login-dropdown [data-quick-login="doctor"]').forEach(el => { el.firstChild.textContent = d.roleDoctor + " Login "; });
+      document.querySelectorAll('#login-dropdown [data-quick-login="admin"]').forEach(el => { el.firstChild.textContent = d.roleAdmin + " Login "; });
+
+      // Dashboard Titles & Buttons
+      document.querySelector("#view-customer .dash-head h1").textContent = d.custTitle;
+      document.querySelector("#view-doctor .dash-head h1").textContent = d.docTitle;
+      document.querySelector("#view-admin .dash-head h1").textContent = d.admTitle;
+      $("cust-new-booking-btn").textContent = d.bookNew;
+      $("admin-export-csv-btn").textContent = d.exportCsv;
+
+      // Footer
+      const footerBrand = $("footer-brand");
+      if (footerBrand) {
+        footerBrand.innerHTML = `&copy; 2026 ${esc(d.brandTitle)} &middot; ${esc(d.phoneLabel)}: <a href="tel:8087732765"><strong>8087732765</strong></a>`;
+      }
+      const footerRight = $("footer-right");
+      if (footerRight) footerRight.textContent = d.footerRight;
+
+      syncHeader();
+      if (currentView === "public") {
+        renderPublicDoctors();
+        renderPublicServices();
+        renderPublicSlots();
+      } else if (currentView === "customer") {
+        renderCustomerDashboard();
+      } else if (currentView === "doctor") {
+        renderDoctorDashboard();
+      } else if (currentView === "admin") {
+        renderAdminDashboard();
+      }
+    }
+
+    // ---------- CORE HELPERS & STORAGE ----------
+    const TIME_SLOTS = ["09:00 AM", "10:00 AM", "11:30 AM", "01:00 PM", "05:00 PM", "06:30 PM", "07:30 PM"];
+    const STATUSES = ["Pending", "Confirmed", "In Consultation", "Completed", "Cancelled"];
+
+    const DEFAULT_SERVICES = [
+      { id: "svc-1", cat: "clinic", name: "Day-Care", mr: "डे-केअर", desc: "Short-stay medical observation and outpatient care.", badge: "Polyclinic", hint: "Call 8087732765 to confirm bed availability before arrival.", active: true },
+      { id: "svc-2", cat: "clinic", name: "Admission Facility", mr: "अॅडमीटची सोय", desc: "Inpatient admission support when extended care is required.", badge: "Polyclinic", hint: "Please bring prior prescriptions and ID proof for admission.", active: true },
+      { id: "svc-3", cat: "clinic", name: "Blood Pressure (BP) Treatment", mr: "रक्तदाब (बी.पी) उपचार", desc: "BP monitoring, evaluation, and management.", badge: "Consultation", hint: "Carry your current BP medication list and past readings if available.", active: true },
+      { id: "svc-4", cat: "lab", name: "Sugar Testing & Treatment", mr: "सुगर तपासणी व उपचार", desc: "Blood glucose testing and diabetes management.", badge: "Pathlab & Care", hint: "For fasting blood sugar, 8–10 hours fasting is usually recommended.", warn: true, active: true },
+      { id: "svc-5", cat: "clinic", name: "Medicine", mr: "मेडिसिन", desc: "General medicine consultation and treatment.", badge: "Consultation", hint: "Arrive 10 minutes before your slot with any ongoing prescriptions.", active: true },
+      { id: "svc-6", cat: "clinic", name: "Nebulization (Steam)", mr: "वाफ देणे", desc: "Respiratory steam / nebulization therapy.", badge: "Procedure", hint: "Walk-in and scheduled slots available.", active: true },
+      { id: "svc-7", cat: "clinic", name: "Stitches / Suturing", mr: "टाके टाकणे", desc: "Minor wound cleaning and suturing care.", badge: "Procedure", hint: "For active heavy bleeding, visit the clinic immediately or call 8087732765.", warn: true, active: true },
+      { id: "svc-8", cat: "clinic", name: "Lump Removal", mr: "अंगावरील गाठी काढणे", desc: "Minor procedure for evaluation and removal of skin/body lumps.", badge: "Procedure", hint: "Initial doctor evaluation is performed prior to the procedure.", active: true },
+      { id: "svc-9", cat: "clinic", name: "Mole & Wart Removal", mr: "मरसा काढणे, चामखिळ", desc: "Removal of moles and warts.", badge: "Procedure", hint: "A brief skin check will be done before removal.", active: true },
+      { id: "svc-10", cat: "clinic", name: "Corn Removal", mr: "कुरूप काढणे (CORN)", desc: "Safe clinical removal of foot/skin corns.", badge: "Procedure", hint: "Wear comfortable open footwear after the procedure.", active: true },
+      { id: "svc-11", cat: "clinic", name: "Copper-T Insertion", mr: "कॅपर टी बसवणे", desc: "IUD / Copper-T placement consultation and procedure.", badge: "Women's Health", hint: "Please consult with the doctor to confirm the best timing.", active: true },
+      { id: "svc-12", cat: "clinic", name: "Gynecology (Menstrual Disorders)", mr: "स्त्रीरोग (पाळीचे विकार)", desc: "Care for menstrual disorders and women's health concerns.", badge: "Women's Health", hint: "Bring any prior ultrasound or lab reports if available.", active: true },
+      { id: "svc-13", cat: "clinic", name: "Pediatrics", mr: "बालरोग", desc: "General healthcare and consultations for infants and children.", badge: "Child Care", hint: "Please carry the child's immunization card if visiting for a check-up.", active: true },
+      { id: "svc-14", cat: "clinic", name: "PRP Therapy", mr: "PRP थेरपी", desc: "Platelet-Rich Plasma (PRP) therapy sessions.", badge: "Therapy", hint: "Consultation is recommended to plan session count and aftercare.", active: true },
+      { id: "svc-15", cat: "lab", name: "ECG", mr: "इ.सी.जी", desc: "Electrocardiogram heart rhythm testing.", badge: "Diagnostic", hint: "Avoid applying lotion or oil to the chest area before your ECG.", active: true },
+      { id: "svc-16", cat: "lab", name: "Blood, Urine & Sputum Testing", mr: "रक्त लघवी, थुंकी तपासणी", desc: "Comprehensive diagnostic lab testing at Surya Pathlab.", badge: "Surya Pathlab", hint: "Some blood tests require morning fasting. Call 8087732765 if unsure.", warn: true, active: true }
+    ];
+
+    const DEFAULT_DOCTORS = [
+      { id: "dr-1", name: "Dr. A.K. Sadguru", specialty: "General Physician", email: "doctor@sadguruclinic.in", pass: "doctor123", active: true },
+      { id: "dr-2", name: "Dr. Sneha Kulkarni", specialty: "Pediatrics & Child Care", email: "sneha@sadguruclinic.in", pass: "doctor123", active: true },
+      { id: "dr-3", name: "Dr. Meera Joshi", specialty: "Gynecology & Women's Health", email: "meera@sadguruclinic.in", pass: "doctor123", active: true }
+    ];
+
+    const DEFAULT_CUSTOMERS = [
+      { phone: "9876543210", pin: "1234", name: "Demo Patient" }
+    ];
+
+    const memStore = {};
+    function readLS(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return memStore[key] !== undefined ? memStore[key] : fallback;
+      }
+    }
+    function writeLS(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch {
+        memStore[key] = val;
+      }
+    }
+
+    function $(id) { return document.getElementById(id); }
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    function getTodayISO() {
+      const d = new Date();
+      const tz = d.getTimezoneOffset() * 60000;
+      return new Date(d.getTime() - tz).toISOString().split("T")[0];
+    }
+    function statusClass(st) {
+      return "status-" + String(st || "Pending").toLowerCase().replace(/\s+/g, "-");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function openModal(id) {
+      const m = $(id);
+      if (m) m.classList.add("open");
+    }
+    function closeModal(id) {
+      const m = $(id);
+      if (m) m.classList.remove("open");
+    }
+
+    function getSession() { return readLS(KEYS.session, null); }
+    function setSession(s) { writeLS(KEYS.session, s); syncHeader(); }
+
+    let currentView = "public";
+    let pubCat = "all";
+    let selectedService = null;
+    let selectedSlot = "";
+    let activeSlip = null;
+    let custFilter = "upcoming";
+
+    function showView(view) {
+      currentView = view;
+      ["public", "customer", "doctor", "admin"].forEach(v => {
+        const el = $("view-" + v);
+        if (el) el.hidden = v !== view;
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (view === "public") {
+        renderPublicDoctors();
+        renderPublicServices();
+        renderPublicSlots();
+      } else if (view === "customer") {
+        renderCustomerDashboard();
+      } else if (view === "doctor") {
+        renderDoctorDashboard();
+      } else if (view === "admin") {
+        renderAdminDashboard();
+      }
+    }
+
+    function seedData() {
+      if (!readLS(KEYS.services, null)) writeLS(KEYS.services, DEFAULT_SERVICES);
+      if (!readLS(KEYS.doctors, null)) writeLS(KEYS.doctors, DEFAULT_DOCTORS);
+      if (!readLS(KEYS.customers, null)) writeLS(KEYS.customers, DEFAULT_CUSTOMERS);
+      if (!readLS(KEYS.bookings, null)) {
+        writeLS(KEYS.bookings, [{
+          ref: "AK-1001",
+          itemId: "svc-3",
+          itemName: "Blood Pressure (BP) Treatment",
+          itemMr: "रक्तदाब (बी.पी) उपचार",
+          cat: "clinic",
+          doctorId: "dr-1",
+          doctorName: "Dr. A.K. Sadguru",
+          date: getTodayISO(),
+          slot: "10:00 AM",
+          patientName: "Demo Patient",
+          patientPhone: "9876543210",
+          notes: "Routine follow-up",
+          status: "Confirmed",
+          doctorNotes: "",
+          labAdvice: ""
+        }]);
+      }
+      if (!readLS(KEYS.disabledSlots, null)) writeLS(KEYS.disabledSlots, {});
+    }
+
+    function syncHeader() {
+      const s = getSession();
+      const hasSession = !!s;
+      $("nav-portal-btn").hidden = !hasSession;
+      $("session-role-chip").hidden = !hasSession;
+      $("logout-btn").hidden = !hasSession;
+      $("login-menu-wrap").hidden = hasSession;
+      if (hasSession) {
+        $("login-dropdown").hidden = true;
+        $("auth-btn").setAttribute("aria-expanded", "false");
+        const d = t();
+        $("session-role-chip").textContent = s.role;
+        $("nav-portal-btn").textContent =
+          s.role === "customer" ? d.patientDashboard :
+          s.role === "doctor" ? d.doctorDashboard : d.adminDashboard;
+      }
+    }
+
+    // Wire language switcher, dark mode, modal close, and nav buttons
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    const savedTheme = readLS(KEYS.theme, "light");
+    if (savedTheme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    $("theme-toggle-btn").addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const next = isDark ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      writeLS(KEYS.theme, next);
+      $("theme-toggle-btn").textContent = next === "dark" ? t().lightMode : t().darkMode;
+    });
+
+    $("brand-home-btn").addEventListener("click", () => showView("public"));
+    $("nav-home-btn").addEventListener("click", () => showView("public"));
+    $("nav-portal-btn").addEventListener("click", () => {
+      const s = getSession();
+      if (s) showView(s.role);
+    });
+    $("cust-new-booking-btn").addEventListener("click", () => showView("public"));
+    $("logout-btn").addEventListener("click", () => {
+      setSession(null);
+      showView("public");
+      showToast("Logged out successfully.");
+    });
+
+    document.querySelectorAll("[data-close-modal]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+    });
+    document.querySelectorAll(".backdrop").forEach(bd => {
+      bd.addEventListener("click", (e) => { if (e.target === bd) bd.classList.remove("open"); });
+    });
+
+    // Login Modal & Role-Specific Menu
+    let customerRegisterMode = false;
+    const DEMO_CREDS = {
+      customer: { phone: "9876543210", pin: "1234", name: "Demo Patient" },
+      doctor: { email: "doctor@sadguruclinic.in", pass: "doctor123" },
+      admin: { email: "admin@sadguruclinic.in", pass: "admin123" }
+    };
+    const DEMO_TEXT = {
+      customer: "Demo Customer: Mobile <strong>9876543210</strong>, PIN <strong>1234</strong>.",
+      doctor: "Demo Doctor: <strong>doctor@sadguruclinic.in</strong> / <strong>doctor123</strong>.",
+      admin: "Demo Admin: <strong>admin@sadguruclinic.in</strong> / <strong>admin123</strong>."
+    };
+
+    function resetLoginErrors() {
+      ["lc-msg", "ld-msg", "la-msg"].forEach(id => {
+        const el = $(id);
+        if (el) { el.textContent = ""; el.className = "form-msg"; }
+      });
+    }
+
+    function setCustomerRegisterMode(enabled) {
+      customerRegisterMode = !!enabled;
+      $("lc-name-group").hidden = !customerRegisterMode;
+      $("lc-submit-btn").textContent = customerRegisterMode ? "Register & Login as Customer" : "Login as Customer";
+      $("lc-toggle-register").textContent = customerRegisterMode ? "Back to Customer Login" : "Register New Customer";
+      resetLoginErrors();
+      if (customerRegisterMode) $("lc-name").focus();
+      else $("lc-phone").focus();
+    }
+
+    function fillDemoCredentials(role) {
+      resetLoginErrors();
+      if (role === "customer") {
+        setCustomerRegisterMode(false);
+        $("lc-phone").value = DEMO_CREDS.customer.phone;
+        $("lc-pin").value = DEMO_CREDS.customer.pin;
+        $("lc-phone").focus();
+      } else if (role === "doctor") {
+        $("ld-email").value = DEMO_CREDS.doctor.email;
+        $("ld-pass").value = DEMO_CREDS.doctor.pass;
+        $("ld-email").focus();
+      } else if (role === "admin") {
+        $("la-email").value = DEMO_CREDS.admin.email;
+        $("la-pass").value = DEMO_CREDS.admin.pass;
+        $("la-email").focus();
+      }
+      showToast(`Demo ${role} credentials filled.`);
+    }
+
+    function switchLoginRole(role) {
+      if (!["customer", "doctor", "admin"].includes(role)) role = "customer";
+      localStorage.setItem(LAST_LOGIN_ROLE_KEY, role);
+      resetLoginErrors();
+
+      document.querySelectorAll("[data-login-role]").forEach(b => {
+        b.classList.toggle("active", b.dataset.loginRole === role);
+      });
+      ["customer", "doctor", "admin"].forEach(r => {
+        $("login-form-" + r).hidden = r !== role;
+      });
+
+      $("login-demo-box").innerHTML = `
+        <div>${DEMO_TEXT[role]}</div>
+        <div class="demo-fill-row">
+          <button type="button" class="btn btn-secondary btn-sm" id="demo-fill-btn">Demo Fill</button>
+        </div>
+      `;
+      $("demo-fill-btn").addEventListener("click", () => fillDemoCredentials(role));
+
+      if (role === "customer") {
+        setCustomerRegisterMode(false);
+      } else if (role === "doctor") {
+        setTimeout(() => $("ld-email").focus(), 40);
+      } else if (role === "admin") {
+        setTimeout(() => $("la-email").focus(), 40);
+      }
+    }
+
+    $("lc-toggle-register").addEventListener("click", () => {
+      setCustomerRegisterMode(!customerRegisterMode);
+    });
+
+    // Header Login dropdown toggle
+    $("auth-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const dd = $("login-dropdown");
+      const open = dd.hidden;
+      dd.hidden = !open;
+      $("auth-btn").setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      const wrap = $("login-menu-wrap");
+      if (wrap && !wrap.contains(e.target)) {
+        $("login-dropdown").hidden = true;
+        $("auth-btn").setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.querySelectorAll("[data-quick-login]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        $("login-dropdown").hidden = true;
+        $("auth-btn").setAttribute("aria-expanded", "false");
+        switchLoginRole(btn.dataset.quickLogin);
+        openModal("login-modal");
+      });
+    });
+    document.querySelectorAll("[data-login-role]").forEach(btn => {
+      btn.addEventListener("click", () => switchLoginRole(btn.dataset.loginRole));
+    });
+
+    // Customer Login / Quick Register
+    $("login-form-customer").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const phone = $("lc-phone").value.trim();
+      const pin = $("lc-pin").value.trim();
+      const name = $("lc-name").value.trim();
+      const msg = $("lc-msg");
+
+      if (!/^\d{10}$/.test(phone) || !/^\d{4,6}$/.test(pin)) {
+        msg.className = "form-msg error";
+        msg.textContent = "Enter a valid 10-digit mobile number and 4–6 digit PIN.";
+        return;
+      }
+      if (customerRegisterMode && !name) {
+        msg.className = "form-msg error";
+        msg.textContent = "Please enter your full name to register.";
+        $("lc-name").focus();
+        return;
+      }
+      const customers = readLS(KEYS.customers, []);
+      let existing = customers.find(c => c.phone === phone);
+      if (existing) {
+        if (customerRegisterMode) {
+          msg.className = "form-msg error";
+          msg.textContent = "Mobile number already registered. Switch back to Customer Login.";
+          return;
+        }
+        if (existing.pin !== pin) {
+          msg.className = "form-msg error";
+          msg.textContent = "Incorrect PIN for this mobile number.";
+          return;
+        }
+      } else {
+        if (!customerRegisterMode) {
+          msg.className = "form-msg error";
+          msg.textContent = "Account not found. Click 'Register New Customer' to create one.";
+          return;
+        }
+        existing = { phone, pin, name };
+        customers.push(existing);
+        writeLS(KEYS.customers, customers);
+      }
+      msg.textContent = "";
+      setSession({ role: "customer", name: existing.name, phone: existing.phone });
+      closeModal("login-modal");
+      showView("customer");
+      showToast(`Welcome, ${existing.name}!`);
+    });
+
+    // Doctor Login
+    $("login-form-doctor").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = $("ld-email").value.trim().toLowerCase();
+      const pass = $("ld-pass").value;
+      const msg = $("ld-msg");
+      const doctors = readLS(KEYS.doctors, []);
+      const doc = doctors.find(d => d.email.toLowerCase() === email && d.pass === pass && d.active !== false);
+      if (!doc) {
+        msg.className = "form-msg error";
+        msg.textContent = "Invalid doctor credentials (try doctor@sadguruclinic.in / doctor123).";
+        return;
+      }
+      msg.textContent = "";
+      setSession({ role: "doctor", id: doc.id, name: doc.name, email: doc.email });
+      closeModal("login-modal");
+      showView("doctor");
+      showToast(`Logged in as ${doc.name}`);
+    });
+
+    // Admin Login
+    $("login-form-admin").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = $("la-email").value.trim().toLowerCase();
+      const pass = $("la-pass").value;
+      const msg = $("la-msg");
+      if (email !== "admin@sadguruclinic.in" || pass !== "admin123") {
+        msg.className = "form-msg error";
+        msg.textContent = "Invalid admin credentials (try admin@sadguruclinic.in / admin123).";
+        return;
+      }
+      msg.textContent = "";
+      setSession({ role: "admin", name: "Clinic Admin", email });
+      closeModal("login-modal");
+      showView("admin");
+      showToast("Logged in as Admin");
+    });
+
+    // ---------- PUBLIC BOOKING VIEW ----------
+    function renderPublicDoctors() {
+      const docs = readLS(KEYS.doctors, []).filter(d => d.active !== false);
+      $("bk-doctor").innerHTML = docs.map(d => `<option value="${esc(d.id)}">${esc(d.name)} — ${esc(d.specialty)}</option>`).join("");
+    }
+
+    function renderPublicServices() {
+      const services = readLS(KEYS.services, []).filter(s => s.active !== false);
+      const d = t();
+      $("pub-tab-all").textContent = `${d.tabAll} (${services.length})`;
+      if (!selectedService || !services.some(s => s.id === selectedService.id)) {
+        selectedService = services[0] || null;
+      }
+      const q = $("pub-search").value.trim().toLowerCase();
+      const filtered = services.filter(s => {
+        const matchCat = pubCat === "all" || s.cat === pubCat;
+        const hi = SERVICES_HI[s.id] || {};
+        const matchQ = !q ||
+          s.name.toLowerCase().includes(q) ||
+          s.mr.toLowerCase().includes(q) ||
+          (hi.name || "").toLowerCase().includes(q) ||
+          (hi.desc || "").toLowerCase().includes(q) ||
+          s.desc.toLowerCase().includes(q) ||
+          s.badge.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      $("pub-results-count").textContent = `${filtered.length} ${filtered.length === 1 ? d.serviceSingular : d.servicePlural}`;
+      $("pub-services-grid").innerHTML = filtered.length
+        ? filtered.map(s => `
+            <div class="item-card ${selectedService && selectedService.id === s.id ? "selected" : ""}" data-svc-id="${esc(s.id)}" role="button" tabindex="0">
+              <div>
+                <h3>${esc(svcText(s, "name"))}</h3>
+                <p class="item-desc">${esc(svcText(s, "desc"))}</p>
+              </div>
+              <div class="item-foot">
+                <span class="pill ${s.cat === "lab" ? "pill-teal" : "pill-blue"}">${esc(svcText(s, "badge"))}</span>
+                <span style="font-size:0.8rem;font-weight:700;color:var(--brand);">${selectedService && selectedService.id === s.id ? d.selectedLabel : d.selectLabel}</span>
+              </div>
+            </div>`).join("")
+        : `<p style="color:var(--muted);">${esc(d.noServices)}</p>`;
+
+      $("pub-services-grid").querySelectorAll("[data-svc-id]").forEach(card => {
+        const pick = () => {
+          selectedService = services.find(s => s.id === card.dataset.svcId) || null;
+          selectedSlot = "";
+          renderPublicServices();
+          syncSelectedService();
+          renderPublicSlots();
+        };
+        card.addEventListener("click", pick);
+        card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+      });
+      syncSelectedService();
+    }
+
+    function syncSelectedService() {
+      const d = t();
+      if (!selectedService) { $("bk-service").value = ""; return; }
+      $("bk-service").value = svcText(selectedService, "name");
+      $("bk-hint").textContent = svcText(selectedService, "hint") || d.defaultHint;
+      $("bk-hint").className = "hint-box" + (selectedService.warn ? " warn" : "");
+    }
+
+    function isSlotBlocked(date, slot, itemId) {
+      const bookings = readLS(KEYS.bookings, []);
+      const booked = bookings.some(b => b.status !== "Cancelled" && b.date === date && b.slot === slot && b.itemId === itemId);
+      const disabledMap = readLS(KEYS.disabledSlots, {});
+      const off = (disabledMap[date] || []).includes(slot);
+      return booked || off;
+    }
+
+    function renderPublicSlots() {
+      const date = $("bk-date").value;
+      const disabledMap = readLS(KEYS.disabledSlots, {});
+      const offSlots = new Set(disabledMap[date] || []);
+      const bookings = readLS(KEYS.bookings, []);
+      const takenSlots = new Set(bookings.filter(b => b.status !== "Cancelled" && b.date === date && b.itemId === selectedService?.id).map(b => b.slot));
+
+      $("bk-slots-grid").innerHTML = TIME_SLOTS.map(slot => {
+        const blocked = offSlots.has(slot) || takenSlots.has(slot);
+        const active = selectedSlot === slot && !blocked;
+        return `<button type="button" class="slot-btn ${active ? "active" : ""}" data-pub-slot="${slot}" ${blocked ? "disabled title='Unavailable'" : ""}>${slot}</button>`;
+      }).join("");
+
+      document.querySelectorAll("[data-pub-slot]:not(:disabled)").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedSlot = btn.dataset.pubSlot;
+          renderPublicSlots();
+          $("bk-msg").textContent = "";
+        });
+      });
+    }
+
+    document.querySelectorAll("#view-public [data-cat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        pubCat = btn.dataset.cat;
+        document.querySelectorAll("#view-public [data-cat]").forEach(b => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+        renderPublicServices();
+      });
+    });
+    $("pub-search").addEventListener("input", renderPublicServices);
+    $("bk-date").addEventListener("change", () => { selectedSlot = ""; renderPublicSlots(); });
+
+    $("booking-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const msg = $("bk-msg");
+      const name = $("bk-name").value.trim();
+      const phone = $("bk-phone").value.trim();
+      const notes = $("bk-notes").value.trim();
+      const date = $("bk-date").value;
+      const docId = $("bk-doctor").value;
+      const doc = readLS(KEYS.doctors, []).find(d => d.id === docId) || { id: "dr-1", name: "Dr. A.K. Sadguru" };
+
+      if (!selectedService || !date) { msg.className = "form-msg error"; msg.textContent = "Choose a service and valid date."; return; }
+      if (!selectedSlot) { msg.className = "form-msg error"; msg.textContent = "Please select an available time slot."; return; }
+      if (!name) { msg.className = "form-msg error"; msg.textContent = "Enter the patient's full name."; return; }
+      if (!/^\d{10}$/.test(phone)) { msg.className = "form-msg error"; msg.textContent = "Enter a valid 10-digit mobile number."; return; }
+      if (isSlotBlocked(date, selectedSlot, selectedService.id)) {
+        msg.className = "form-msg error"; msg.textContent = "That slot is unavailable. Pick another time.";
+        renderPublicSlots();
+        return;
+      }
+
+      const bookings = readLS(KEYS.bookings, []);
+      const ref = "AK-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+      const nb = {
+        ref,
+        itemId: selectedService.id,
+        itemName: selectedService.name,
+        itemMr: selectedService.mr,
+        cat: selectedService.cat,
+        doctorId: doc.id,
+        doctorName: doc.name,
+        date,
+        slot: selectedSlot,
+        patientName: name,
+        patientPhone: phone,
+        notes,
+        status: "Pending",
+        doctorNotes: "",
+        labAdvice: selectedService.cat === "lab" ? "Pending sample collection" : ""
+      };
+      bookings.unshift(nb);
+      writeLS(KEYS.bookings, bookings);
+
+      // Auto-register customer for quick portal access
+      const customers = readLS(KEYS.customers, []);
+      if (!customers.some(c => c.phone === phone)) {
+        customers.push({ phone, pin: "1234", name });
+        writeLS(KEYS.customers, customers);
+      }
+
+      msg.className = "form-msg ok";
+      msg.textContent = `Confirmed! Ref ID: ${ref} (Portal PIN default: 1234)`;
+      selectedSlot = "";
+      $("booking-form").reset();
+      $("bk-date").value = date;
+      syncSelectedService();
+      renderPublicSlots();
+      openSlip(nb);
+    });
+
+    // ---------- SLIP MODAL ----------
+    function localizedBookingServiceName(b) {
+      const svc = readLS(KEYS.services, []).find(s => s.id === b.itemId);
+      if (svc) return svcText(svc, "name");
+      return currentLang === "mr" ? (b.itemMr || b.itemName) : b.itemName;
+    }
+
+    function slipText(b) {
+      const d = t();
+      return [
+        d.brandTitle,
+        d.navCall,
+        `${d.thRef}: ${b.ref}`,
+        `${d.thService}: ${localizedBookingServiceName(b)}`,
+        `${d.thDoctor}: ${b.doctorName}`,
+        `${d.thDateTime}: ${b.date} · ${b.slot}`,
+        `${d.thPatient}: ${b.patientName} (${b.patientPhone})`,
+        `${d.thStatus}: ${d.status[b.status] || b.status}`,
+        b.doctorNotes ? `${d.addNoteRx}: ${b.doctorNotes}` : null,
+        b.labAdvice ? `Lab: ${b.labAdvice}` : null
+      ].filter(Boolean).join("\n");
+    }
+
+    function openSlip(b) {
+      const d = t();
+      activeSlip = b;
+      $("slip-body").innerHTML = `
+        <div class="slip-row"><span class="slip-label">${esc(d.thRef)}</span><span class="slip-val">${esc(b.ref)}</span></div>
+        <div class="slip-row"><span class="slip-label">${esc(d.thService)}</span><span class="slip-val">${esc(localizedBookingServiceName(b))}</span></div>
+        <div class="slip-row"><span class="slip-label">${esc(d.thDoctor)}</span><span class="slip-val">${esc(b.doctorName)}</span></div>
+        <div class="slip-row"><span class="slip-label">${esc(d.thDateTime)}</span><span class="slip-val">${esc(b.date)} · ${esc(b.slot)}</span></div>
+        <div class="slip-row"><span class="slip-label">${esc(d.thPatient)}</span><span class="slip-val">${esc(b.patientName)} (${esc(b.patientPhone)})</span></div>
+        <div class="slip-row"><span class="slip-label">${esc(d.thStatus)}</span><span class="slip-val">${esc(d.status[b.status] || b.status)}</span></div>
+        ${b.doctorNotes ? `<div class="slip-row"><span class="slip-label">${esc(d.addNoteRx)}</span><span class="slip-val">${esc(b.doctorNotes)}</span></div>` : ""}
+        ${b.labAdvice ? `<div class="slip-row"><span class="slip-label">Lab</span><span class="slip-val">${esc(b.labAdvice)}</span></div>` : ""}
+      `;
+      openModal("slip-modal");
+    }
+
+    $("slip-copy-btn").addEventListener("click", () => {
+      if (!activeSlip) return;
+      const d = t();
+      const ta = document.createElement("textarea");
+      ta.value = slipText(activeSlip);
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(d.copied);
+      } catch {
+        showToast("Unable to copy automatically.");
+      } finally {
+        document.body.removeChild(ta);
+      }
+    });
+    $("slip-print-btn").addEventListener("click", () => window.print());
+    $("slip-wa-btn").addEventListener("click", () => {
+      if (!activeSlip) return;
+      window.open(`https://wa.me/${CLINIC_PHONE}?text=` + encodeURIComponent(slipText(activeSlip)), "_blank", "noopener,noreferrer");
+    });
+
+    // ---------- RESCHEDULE MODAL ----------
+    function openReschedule(ref) {
+      const b = readLS(KEYS.bookings, []).find(x => x.ref === ref);
+      if (!b) return;
+      $("rs-ref").value = b.ref;
+      $("rs-date").min = getTodayISO();
+      $("rs-date").value = b.date;
+      $("rs-slot").innerHTML = TIME_SLOTS.map(s => `<option value="${s}" ${s === b.slot ? "selected" : ""}>${s}</option>`).join("");
+      openModal("resched-modal");
+    }
+    $("resched-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const ref = $("rs-ref").value;
+      const bookings = readLS(KEYS.bookings, []);
+      const b = bookings.find(x => x.ref === ref);
+      if (!b) return;
+      b.date = $("rs-date").value;
+      b.slot = $("rs-slot").value;
+      if (b.status === "Cancelled") b.status = "Pending";
+      writeLS(KEYS.bookings, bookings);
+      closeModal("resched-modal");
+      showToast(`Rescheduled ${ref} to ${b.date} · ${b.slot}`);
+      if (currentView === "customer") renderCustomerDashboard();
+      if (currentView === "doctor") renderDoctorDashboard();
+      if (currentView === "admin") renderAdminDashboard();
+    });
+
+    // ---------- CUSTOMER DASHBOARD ----------
+    document.querySelectorAll("[data-cust-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        custFilter = btn.dataset.custFilter;
+        document.querySelectorAll("[data-cust-filter]").forEach(b => b.classList.toggle("active", b === btn));
+        renderCustomerDashboard();
+      });
+    });
+
+    function renderCustomerDashboard() {
+      const s = getSession();
+      if (!s) return;
+      $("cust-welcome").textContent = `Logged in as ${s.name} (${s.phone}) — track visits, prescriptions, and lab reports.`;
+      const all = readLS(KEYS.bookings, []).filter(b => b.patientPhone === s.phone);
+      const upcoming = all.filter(b => ["Pending", "Confirmed", "In Consultation"].includes(b.status));
+      const completed = all.filter(b => b.status === "Completed");
+      const cancelled = all.filter(b => b.status === "Cancelled");
+
+      $("cust-kpis").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">${esc(t().kpiTotalBookings)}</div><div class="kpi-val">${all.length}</div></div>
+        <div class="kpi-card info"><div class="kpi-label">${esc(t().kpiUpcoming)}</div><div class="kpi-val">${upcoming.length}</div></div>
+        <div class="kpi-card ok"><div class="kpi-label">${esc(t().kpiCompleted)}</div><div class="kpi-val">${completed.length}</div></div>
+        <div class="kpi-card warn"><div class="kpi-label">${esc(t().kpiCancelled)}</div><div class="kpi-val">${cancelled.length}</div></div>
+      `;
+
+      const list = custFilter === "upcoming" ? upcoming : custFilter === "past" ? [...completed, ...cancelled] : all;
+      $("cust-table-body").innerHTML = list.length ? list.map(b => `
+        <tr>
+          <td><strong>${esc(b.ref)}</strong></td>
+          <td><strong>${esc(b.itemName)}</strong><br><small style="color:var(--muted);">${esc(b.itemMr)}</small></td>
+          <td>${esc(b.date)}<br><small>${esc(b.slot)}</small></td>
+          <td><span class="pill ${statusClass(b.status)}">${esc(b.status)}</span></td>
+          <td>
+            ${b.doctorNotes ? `<div class="note-preview"><strong>Rx / Notes:</strong> ${esc(b.doctorNotes)}</div>` : `<small style="color:var(--muted);">No clinical notes yet</small>`}
+            ${b.labAdvice ? `<div class="note-preview" style="border-left-color:var(--info);"><strong>Lab:</strong> ${esc(b.labAdvice)}</div>` : ""}
+          </td>
+          <td>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" data-view-slip="${esc(b.ref)}">Slip</button>
+              ${b.status !== "Completed" && b.status !== "Cancelled" ? `
+                <button type="button" class="btn btn-secondary btn-sm" data-resched="${esc(b.ref)}">Reschedule</button>
+                <button type="button" class="btn btn-danger btn-sm" data-cust-cancel="${esc(b.ref)}">Cancel</button>
+              ` : ""}
+            </div>
+          </td>
+        </tr>
+      `).join("") : `<tr><td colspan="6" style="color:var(--muted);">No appointments found for this filter.</td></tr>`;
+
+      $("cust-table-body").querySelectorAll("[data-view-slip]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const b = readLS(KEYS.bookings, []).find(x => x.ref === btn.dataset.viewSlip);
+          if (b) openSlip(b);
+        });
+      });
+      $("cust-table-body").querySelectorAll("[data-resched]").forEach(btn => {
+        btn.addEventListener("click", () => openReschedule(btn.dataset.resched));
+      });
+      $("cust-table-body").querySelectorAll("[data-cust-cancel]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const bookings = readLS(KEYS.bookings, []);
+          const b = bookings.find(x => x.ref === btn.dataset.custCancel);
+          if (b) { b.status = "Cancelled"; writeLS(KEYS.bookings, bookings); renderCustomerDashboard(); showToast(`Cancelled ${b.ref}`); }
+        });
+      });
+    }
+
+    // ---------- DOCTOR DASHBOARD ----------
+    $("doc-search").addEventListener("input", renderDoctorDashboard);
+    $("doc-status-filter").addEventListener("change", renderDoctorDashboard);
+    $("doc-slot-date").addEventListener("change", renderDoctorSlotToggles);
+
+    function renderDoctorSlotToggles() {
+      const date = $("doc-slot-date").value || getTodayISO();
+      const map = readLS(KEYS.disabledSlots, {});
+      const off = new Set(map[date] || []);
+      $("doc-slot-toggles").innerHTML = TIME_SLOTS.map(slot => `
+        <button type="button" class="slot-toggle ${off.has(slot) ? "off" : ""}" data-toggle-slot="${slot}">
+          ${slot} — ${off.has(slot) ? "OFF" : "ON"}
+        </button>
+      `).join("");
+      $("doc-slot-toggles").querySelectorAll("[data-toggle-slot]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const slot = btn.dataset.toggleSlot;
+          const m = readLS(KEYS.disabledSlots, {});
+          const arr = new Set(m[date] || []);
+          if (arr.has(slot)) arr.delete(slot); else arr.add(slot);
+          m[date] = [...arr];
+          writeLS(KEYS.disabledSlots, m);
+          renderDoctorSlotToggles();
+          showToast(`${slot} marked ${arr.has(slot) ? "OFF" : "ON"} for ${date}`);
+        });
+      });
+    }
+
+    function renderDoctorDashboard() {
+      const s = getSession();
+      if (!s) return;
+      $("doc-welcome").textContent = `Logged in as ${s.name} — manage queue, add prescriptions/lab advice, and toggle slot availability.`;
+      if (!$("doc-slot-date").value) $("doc-slot-date").value = getTodayISO();
+      renderDoctorSlotToggles();
+
+      const all = readLS(KEYS.bookings, []);
+      const today = getTodayISO();
+      $("doc-kpis").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Today's Queue</div><div class="kpi-val">${all.filter(b => b.date === today).length}</div></div>
+        <div class="kpi-card warn"><div class="kpi-label">Pending</div><div class="kpi-val">${all.filter(b => b.status === "Pending").length}</div></div>
+        <div class="kpi-card info"><div class="kpi-label">In Consultation</div><div class="kpi-val">${all.filter(b => b.status === "In Consultation").length}</div></div>
+        <div class="kpi-card ok"><div class="kpi-label">Completed</div><div class="kpi-val">${all.filter(b => b.status === "Completed").length}</div></div>
+      `;
+
+      const q = $("doc-search").value.trim().toLowerCase();
+      const st = $("doc-status-filter").value;
+      const list = all.filter(b => {
+        const matchSt = st === "all" || b.status === st;
+        const matchQ = !q || b.patientName.toLowerCase().includes(q) || b.ref.toLowerCase().includes(q) || b.itemName.toLowerCase().includes(q);
+        return matchSt && matchQ;
+      });
+
+      $("doc-table-body").innerHTML = list.length ? list.map(b => `
+        <tr>
+          <td><strong>${esc(b.ref)}</strong><br><small>${esc(b.date)} · ${esc(b.slot)}</small></td>
+          <td><strong>${esc(b.patientName)}</strong><br><small>${esc(b.patientPhone)}</small></td>
+          <td>${esc(b.itemName)}<br><small style="color:var(--muted);">${esc(b.itemMr)}</small></td>
+          <td><span class="pill ${statusClass(b.status)}">${esc(b.status)}</span></td>
+          <td>
+            ${b.doctorNotes ? `<div class="note-preview">${esc(b.doctorNotes)}</div>` : `<small style="color:var(--muted);">—</small>`}
+            ${b.labAdvice ? `<div class="note-preview" style="border-left-color:var(--info);">${esc(b.labAdvice)}</div>` : ""}
+          </td>
+          <td>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" data-doc-notes="${esc(b.ref)}">Notes / Rx</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-doc-status="${esc(b.ref)}" data-next="In Consultation">Consult</button>
+              <button type="button" class="btn btn-accent btn-sm" data-doc-status="${esc(b.ref)}" data-next="Completed">Complete</button>
+            </div>
+          </td>
+        </tr>
+      `).join("") : `<tr><td colspan="6" style="color:var(--muted);">No matching appointments in queue.</td></tr>`;
+
+      $("doc-table-body").querySelectorAll("[data-doc-status]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const bookings = readLS(KEYS.bookings, []);
+          const b = bookings.find(x => x.ref === btn.dataset.docStatus);
+          if (b) { b.status = btn.dataset.next; writeLS(KEYS.bookings, bookings); renderDoctorDashboard(); showToast(`${b.ref} → ${b.status}`); }
+        });
+      });
+      $("doc-table-body").querySelectorAll("[data-doc-notes]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const b = readLS(KEYS.bookings, []).find(x => x.ref === btn.dataset.docNotes);
+          if (!b) return;
+          $("nt-ref").value = b.ref;
+          $("nt-patient-meta").textContent = `${b.ref} · ${b.patientName} — ${b.itemName} (${b.date}, ${b.slot})`;
+          $("nt-status").value = b.status;
+          $("nt-rx").value = b.doctorNotes || "";
+          $("nt-lab").value = b.labAdvice || "";
+          openModal("notes-modal");
+        });
+      });
+    }
+
+    $("notes-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const ref = $("nt-ref").value;
+      const bookings = readLS(KEYS.bookings, []);
+      const b = bookings.find(x => x.ref === ref);
+      if (!b) return;
+      b.status = $("nt-status").value;
+      b.doctorNotes = $("nt-rx").value.trim();
+      b.labAdvice = $("nt-lab").value.trim();
+      writeLS(KEYS.bookings, bookings);
+      closeModal("notes-modal");
+      renderDoctorDashboard();
+      showToast(`Saved clinical notes for ${ref}`);
+    });
+
+    // ---------- ADMIN DASHBOARD ----------
+    document.querySelectorAll("[data-admin-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.adminTab;
+        document.querySelectorAll("[data-admin-tab]").forEach(b => b.classList.toggle("active", b === btn));
+        ["bookings", "services", "doctors", "customers"].forEach(p => {
+          $("admin-panel-" + p).hidden = p !== target;
+        });
+      });
+    });
+    $("adm-search").addEventListener("input", renderAdminDashboard);
+    $("adm-status-filter").addEventListener("change", renderAdminDashboard);
+
+    function renderAdminDashboard() {
+      const bookings = readLS(KEYS.bookings, []);
+      const services = readLS(KEYS.services, []);
+      const doctors = readLS(KEYS.doctors, []);
+      const customers = readLS(KEYS.customers, []);
+
+      $("admin-kpis").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Total Bookings</div><div class="kpi-val">${bookings.length}</div></div>
+        <div class="kpi-card warn"><div class="kpi-label">Pending</div><div class="kpi-val">${bookings.filter(b => b.status === "Pending").length}</div></div>
+        <div class="kpi-card ok"><div class="kpi-label">Completed</div><div class="kpi-val">${bookings.filter(b => b.status === "Completed").length}</div></div>
+        <div class="kpi-card info"><div class="kpi-label">Active Doctors / Services</div><div class="kpi-val">${doctors.filter(d => d.active !== false).length} / ${services.filter(s => s.active !== false).length}</div></div>
+      `;
+
+      // Bookings Table
+      const q = $("adm-search").value.trim().toLowerCase();
+      const st = $("adm-status-filter").value;
+      const filtered = bookings.filter(b => {
+        const matchSt = st === "all" || b.status === st;
+        const matchQ = !q || b.ref.toLowerCase().includes(q) || b.patientName.toLowerCase().includes(q) || b.patientPhone.includes(q) || b.itemName.toLowerCase().includes(q);
+        return matchSt && matchQ;
+      });
+      $("adm-bookings-body").innerHTML = filtered.length ? filtered.map(b => `
+        <tr>
+          <td><strong>${esc(b.ref)}</strong></td>
+          <td><strong>${esc(b.patientName)}</strong><br><small>${esc(b.patientPhone)}</small></td>
+          <td>${esc(b.itemName)}<br><small style="color:var(--muted);">${esc(b.itemMr)}</small></td>
+          <td>${esc(b.doctorName)}</td>
+          <td>${esc(b.date)}<br><small>${esc(b.slot)}</small></td>
+          <td>
+            <select data-adm-status="${esc(b.ref)}" class="pill ${statusClass(b.status)}" style="width:auto;padding:4px 8px;border:1px solid var(--border);">
+              ${STATUSES.map(x => `<option value="${x}" ${b.status === x ? "selected" : ""}>${x}</option>`).join("")}
+            </select>
+          </td>
+          <td>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-secondary btn-sm" data-adm-slip="${esc(b.ref)}">Slip</button>
+              <button type="button" class="btn btn-danger btn-sm" data-adm-del="${esc(b.ref)}">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join("") : `<tr><td colspan="7" style="color:var(--muted);">No bookings match your search.</td></tr>`;
+
+      $("adm-bookings-body").querySelectorAll("[data-adm-status]").forEach(sel => {
+        sel.addEventListener("change", () => {
+          const all = readLS(KEYS.bookings, []);
+          const b = all.find(x => x.ref === sel.dataset.admStatus);
+          if (b) { b.status = sel.value; writeLS(KEYS.bookings, all); renderAdminDashboard(); showToast(`Updated ${b.ref} to ${b.status}`); }
+        });
+      });
+      $("adm-bookings-body").querySelectorAll("[data-adm-slip]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const b = readLS(KEYS.bookings, []).find(x => x.ref === btn.dataset.admSlip);
+          if (b) openSlip(b);
+        });
+      });
+      $("adm-bookings-body").querySelectorAll("[data-adm-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const remaining = readLS(KEYS.bookings, []).filter(x => x.ref !== btn.dataset.admDel);
+          writeLS(KEYS.bookings, remaining);
+          renderAdminDashboard();
+          showToast("Booking deleted.");
+        });
+      });
+
+      // Services Table
+      $("adm-services-body").innerHTML = services.map(s => `
+        <tr>
+          <td><strong>${esc(s.name)}</strong></td>
+          <td>${esc(s.mr)}</td>
+          <td>${s.cat === "lab" ? "Pathlab" : "Polyclinic"}</td>
+          <td><span class="pill ${s.cat === "lab" ? "pill-teal" : "pill-blue"}">${esc(s.badge)}</span></td>
+          <td><span class="pill ${s.active !== false ? "status-completed" : "status-cancelled"}">${s.active !== false ? "Active" : "Inactive"}</span></td>
+          <td>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-secondary btn-sm" data-edit-svc="${esc(s.id)}">Edit</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-toggle-svc="${esc(s.id)}">${s.active !== false ? "Disable" : "Enable"}</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+
+      $("adm-services-body").querySelectorAll("[data-toggle-svc]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const all = readLS(KEYS.services, []);
+          const s = all.find(x => x.id === btn.dataset.toggleSvc);
+          if (s) { s.active = s.active === false ? true : false; writeLS(KEYS.services, all); renderAdminDashboard(); showToast(`Service ${s.active ? "enabled" : "disabled"}`); }
+        });
+      });
+      $("adm-services-body").querySelectorAll("[data-edit-svc]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const s = readLS(KEYS.services, []).find(x => x.id === btn.dataset.editSvc);
+          if (!s) return;
+          $("svc-modal-title").textContent = "Edit Service";
+          $("sv-id").value = s.id;
+          $("sv-name").value = s.name;
+          $("sv-mr").value = s.mr;
+          $("sv-cat").value = s.cat;
+          $("sv-badge").value = s.badge;
+          $("sv-desc").value = s.desc;
+          $("sv-hint").value = s.hint || "";
+          openModal("service-modal");
+        });
+      });
+
+      // Doctors Table
+      $("adm-doctors-body").innerHTML = doctors.map(d => `
+        <tr>
+          <td><strong>${esc(d.name)}</strong></td>
+          <td>${esc(d.specialty)}</td>
+          <td>${esc(d.email)}</td>
+          <td><span class="pill ${d.active !== false ? "status-completed" : "status-cancelled"}">${d.active !== false ? "Active" : "Inactive"}</span></td>
+          <td><button type="button" class="btn btn-secondary btn-sm" data-toggle-doc="${esc(d.id)}">${d.active !== false ? "Disable" : "Enable"}</button></td>
+        </tr>
+      `).join("");
+      $("adm-doctors-body").querySelectorAll("[data-toggle-doc]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const all = readLS(KEYS.doctors, []);
+          const d = all.find(x => x.id === btn.dataset.toggleDoc);
+          if (d) { d.active = d.active === false ? true : false; writeLS(KEYS.doctors, all); renderAdminDashboard(); }
+        });
+      });
+
+      // Customers Table
+      $("adm-customers-body").innerHTML = customers.map(c => {
+        const count = bookings.filter(b => b.patientPhone === c.phone).length;
+        return `
+          <tr>
+            <td><strong>${esc(c.name)}</strong></td>
+            <td>${esc(c.phone)}</td>
+            <td>${count}</td>
+            <td><code>${esc(c.pin)}</code></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    $("adm-add-service-btn").addEventListener("click", () => {
+      $("svc-modal-title").textContent = "Add New Service";
+      $("service-form").reset();
+      $("sv-id").value = "";
+      openModal("service-modal");
+    });
+
+    $("service-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const all = readLS(KEYS.services, []);
+      const id = $("sv-id").value;
+      const payload = {
+        id: id || "svc-" + Date.now(),
+        name: $("sv-name").value.trim(),
+        mr: $("sv-mr").value.trim(),
+        cat: $("sv-cat").value,
+        badge: $("sv-badge").value.trim(),
+        desc: $("sv-desc").value.trim(),
+        hint: $("sv-hint").value.trim(),
+        active: true
+      };
+      if (id) {
+        const idx = all.findIndex(x => x.id === id);
+        if (idx >= 0) all[idx] = { ...all[idx], ...payload };
+      } else {
+        all.push(payload);
+      }
+      writeLS(KEYS.services, all);
+      closeModal("service-modal");
+      renderAdminDashboard();
+      showToast("Service saved.");
+    });
+
+    $("adm-add-doctor-btn").addEventListener("click", () => {
+      $("doctor-form").reset();
+      openModal("doctor-modal");
+    });
+
+    $("doctor-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const all = readLS(KEYS.doctors, []);
+      all.push({
+        id: "dr-" + Date.now(),
+        name: $("dr-name").value.trim(),
+        specialty: $("dr-spec").value.trim(),
+        email: $("dr-email").value.trim().toLowerCase(),
+        pass: "doctor123",
+        active: true
+      });
+      writeLS(KEYS.doctors, all);
+      closeModal("doctor-modal");
+      renderAdminDashboard();
+      showToast("Doctor added (default password: doctor123).");
+    });
+
+    // Export CSV
+    $("admin-export-csv-btn").addEventListener("click", () => {
+      const bookings = readLS(KEYS.bookings, []);
+      const headers = ["Ref", "Patient", "Phone", "Service", "Marathi", "Doctor", "Date", "Slot", "Status", "Doctor Notes", "Lab Advice"];
+      const csvCell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = bookings.map(b => [b.ref, b.patientName, b.patientPhone, b.itemName, b.itemMr, b.doctorName, b.date, b.slot, b.status, b.doctorNotes, b.labAdvice].map(csvCell).join(","));
+      const csv = [headers.map(csvCell).join(","), ...rows].join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ak-sadguru-bookings-${getTodayISO()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Exported bookings CSV.");
+    });
+
+    // Initialize App
+    seedData();
+    $("bk-date").min = getTodayISO();
+    $("bk-date").value = getTodayISO();
+    $("doc-slot-date").value = getTodayISO();
+    applyLanguage(currentLang);
+    switchLoginRole(readLS(LAST_LOGIN_ROLE_KEY, "customer"));
+    syncHeader();
+    showView("public");
+  </script>
+</body>
+</html>
